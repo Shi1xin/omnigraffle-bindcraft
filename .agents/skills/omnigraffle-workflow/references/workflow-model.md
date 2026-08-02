@@ -1,6 +1,6 @@
 # Semantic workflow model
 
-Use `src/workflow/model.ts` as the final schema authority. This reference captures the modeling decisions an agent must make before calling `apply_workflow`.
+Use `src/workflow/model.ts` as the final schema authority. This reference is the canonical documentation for model collections, identity, ownership modes, routing modes, and human-edit persistence.
 
 Every executable or representative model must parse against that schema. Supported top-level keys are `version`, `name`, `canvas_size`, `groups`, `nodes`, `edges`, `free_lines`, `images`, and `vectors`. Keep styling inside the supported item fields. Do not invent `document`, `styles`, `containers`, `annotations`, `vector_assets`, `semantic_id`, `parent_id`, `style_ref`, or `initial_points` fields.
 
@@ -22,7 +22,7 @@ Choose `replace_owned` only when the model has complete ownership coverage.
 | Dashed section or background region | `groups` | Keep its heading in a separate node when exact title placement matters. |
 | Titled or text-bearing box | `nodes` | Geometry is explicit in canvas coordinates. |
 | Relationship attached to two nodes | `edges` | References `source_id` and `target_id`. |
-| Boundary transition, native side brace, or unattached annotation | `free_lines` | Uses exact canvas points; straight polylines may set `corner_radius`. |
+| Boundary transition, bracket, brace, aggregation line, or unattached annotation | `free_lines` | Uses exact canvas points; straight polylines may set `corner_radius`. |
 | Raster art | `images` | Produces a bitmap-backed object. |
 | SVG path art | `vectors` | Produces editable native Bezier shapes. |
 

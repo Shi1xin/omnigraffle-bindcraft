@@ -17,11 +17,9 @@
 
 - 默认采用单色、白底和适合打印的样式；
 - 使用 OmniGraffle 原生图形、连线和可编辑 Bezier 路径；
-- 将稳定语义 ID 写入 OmniGraffle `userData`；
-- 明确控制箭头磁点和路由模式；
-- 使用最小语义更新保留人工调整；
-- 使用原生圆角折线实现侧边括号，并支持可编辑 SVG 装饰图形；
-- 完成应用、检查、保存重开和 PNG/PDF/SVG 验证；
+- 使用语义往返更新保留人工画布调整；
+- 支持可编辑侧边标注和 SVG 装饰图形；
+- 完成真实应用检查、持久化和导出验证；
 - Agent 持续修复视觉缺陷，交付完整结果。
 
 Server 仍保留上游的调色板、模板、图标和直接脚本工具。学术工作流将这些能力作为可选项。
@@ -106,31 +104,20 @@ $omnigraffle-workflow
 将可编辑文件保存到 /path/to/output.graffle。
 ```
 
-Skill 负责语义 workflow JSON、稳定 ID、单色样式、磁点、箭头路由、原生注释、矢量资产、画布检查、持久化检查和导出验证。用户无需在每次提示中重复这些技术要求。
+Skill 会按任务加载模型、样式、校准、诊断和验证资料。提示词只需提供本次任务的内容、源文件和输出路径。
 
 已经运行的 session 尚未加载 MCP 工具时，可以通过 `node dist/workflow/cli.js --help` 使用同一套本地操作。
 
 ## 语义工作流
 
-工作流模型是可审查的 JSON 文档，包含以下集合：
-
-| 集合 | 用途 |
-|---|---|
-| `groups` | 虚线区块和背景区域 |
-| `nodes` | 标题、标签和内容框 |
-| `edges` | 连接源节点与目标节点的关系 |
-| `free_lines` | 区块间箭头、原生圆角侧边括号和未附着注释 |
-| `vectors` | 作为原生 Bezier 图形导入的 SVG 路径资产 |
-| `images` | 明确允许使用位图时的栅格资产 |
-
-每个对象都有稳定语义 `id`。`apply_workflow` 将 ID 写入 OmniGraffle `userData`，`inspect_workflow` 将当前画布读取为语义快照。
+工作流模型是可审查的 JSON 文档，可以在 OmniGraffle 中应用、检查、修订和继续编辑。集合、身份、所有权、路由和人工编辑持久化规则以[语义工作流模型](.agents/skills/omnigraffle-workflow/references/workflow-model.md)为准。
 
 ```text
 论文结构或参考图
         ↓
 语义 workflow JSON
         ↓
-apply_workflow(mode: upsert)
+apply_workflow
         ↓
 检查真实 OmniGraffle 画布
         ↓
@@ -138,21 +125,6 @@ apply_workflow(mode: upsert)
         ↓
 继续支持人工编辑
 ```
-
-### 所有权模式
-
-- `upsert` 创建或更新提交的稳定 ID，同时保留无关图形。
-- `replace_owned` 在完整模型具有权威性时，额外删除模型中遗漏的旧工作流对象。
-
-### 箭头路由
-
-| 模式 | 行为 |
-|---|---|
-| `auto` | 每次应用时根据节点几何和磁点重新计算路径 |
-| `explicit` | 每次应用精确写入 `points` 数组 |
-| `preserve_manual` | 保留后来在 OmniGraffle 中进行的人工路径调整 |
-
-`source_magnet` 和 `target_magnet` 使用从 1 开始的磁点编号。纵向学术路线图通常从源框底部中心连接到目标框顶部中心。工作流连线默认关闭意外的半圆跨线效果。
 
 ## 学术图默认样式
 
@@ -162,15 +134,15 @@ apply_workflow(mode: upsert)
 - 矩形内容框和虚线区块；
 - 默认不使用阴影、渐变、图标和装饰插画；
 - 线宽克制，文字在论文页面尺寸下保持清晰；
-- 侧边括号使用单个原生圆角折线对象，中心尖点朝外；
+- 根据参考图原语和语义关系选择可编辑侧边标注；
 - 需要时通过 `vectors` 导入外部 SVG 装饰图形；
-- 同时进行全图和细节尺度的参考图对比，并记录各区块的几何留白数值。
+- 同时进行全图和细节尺度的参考图对比，并校准文字层级和区块几何留白。
 
 用户可以针对具体图件覆盖这些默认值。
 
 ## 示例模型
 
-[`examples/academic_workflow_zh.json`](examples/academic_workflow_zh.json) 是原创的通用中文学术路线图，展示单色样式、稳定 ID、上下磁点、自动层级路由、居中的区块间箭头和可编辑原生侧边括号。
+[`examples/academic_workflow_zh.json`](examples/academic_workflow_zh.json) 是展示可编辑语义工作流的原创通用中文学术路线图。
 
 ## 工具
 
@@ -194,7 +166,7 @@ npm audit --omit=dev
 npm pack --dry-run
 ```
 
-真实图件还需要完成应用级验证：应用到 OmniGraffle、检查当前画布、保存重开、导出，并审查完整图件和高密度细节。
+真实图件按照[应用级验证流程](.agents/skills/omnigraffle-workflow/references/verification.md)完成交付检查。
 
 ## 安全说明
 
@@ -214,6 +186,7 @@ npm test
 - `src/workflow/scripts.ts`：应用和检查自动化
 - `src/workflow/svg.ts`：SVG 路径解析和原生矢量导入
 - `.agents/skills/omnigraffle-workflow/`：Codex 工作流 Skill 及引用资料
+- `.agents/skills/omnigraffle-workflow/references/reference-layout-calibration.md`：参考图文字与几何校准
 
 ## 许可证与致谢
 

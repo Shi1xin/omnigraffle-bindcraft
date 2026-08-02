@@ -1,6 +1,6 @@
-# Reference layout calibration
+# Reference reproduction calibration
 
-Use this procedure when reproducing an existing academic diagram. Preserve the source figure's use of space through measured geometry before refining individual arrows or text.
+Use this procedure when reproducing an existing academic diagram. Calibrate typography and geometry as separate dimensions, then refine connectors and annotations.
 
 ## Normalize the reference
 
@@ -18,10 +18,23 @@ Measure at least:
 - overall diagram bounds;
 - every dashed section boundary;
 - title and content rows inside each section;
-- side-label and brace corridors;
+- side-label and side-annotation corridors;
 - gaps between adjacent sections.
 
 Use these normalized values to choose the target canvas and initial model geometry. Absolute screenshot pixels are evidence for proportions, not final OmniGraffle units.
+
+## Calibrate typography
+
+Identify the text roles present in the reference, such as major section title, subsection title, body node, side label, and caption. For each comparable role, record:
+
+- median rendered glyph height divided by canvas height;
+- text-block height divided by its containing box height;
+- line count and wrapping pattern;
+- size ratio relative to the ordinary body-node role.
+
+Use matched-scale raster crops to estimate rendered glyph height. Tune model `style.text_size`, font, wrapping, and node dimensions from the rendered comparison; screenshot pixels do not map directly to OmniGraffle points.
+
+Treat a role as mismatched when its rendered text is consistently smaller or larger than the reference and a matched-scale crop confirms the hierarchy difference. Exact point-size equality is unnecessary. Re-run geometry calibration after any typography change that alters wrapping or node dimensions.
 
 ## Measure whitespace and occupancy
 
@@ -41,9 +54,9 @@ Also calculate every inter-section gap as a fraction of canvas height. A reprodu
 
 Here, density means section-level geometry and whitespace.
 
-## Build a dense first pass
+## Build the first pass
 
-1. Fix readable typography and text wrapping first.
+1. Calibrate text roles, hierarchy, and wrapping first.
 2. Give each node only the height required by its rendered lines plus restrained vertical padding.
 3. Place peer nodes on measured row baselines.
 4. Reproduce measured row gaps and section padding.
@@ -53,11 +66,22 @@ Here, density means section-level geometry and whitespace.
 
 ## Compare and correct
 
-Overlay or compare the reference and export at matched canvas scale. Check section boundaries before individual nodes.
+Overlay or compare the reference and export at matched canvas scale. Check typography roles and section boundaries before individual nodes.
 
 ### Required calibration record
 
-Create a compact comparison table before declaring the reproduction complete:
+Create compact typography and geometry tables before declaring the reproduction complete.
+
+Typography record:
+
+| Text role | Metric | Reference | First export | Final export | Action or reason |
+|---|---:|---:|---:|---:|---|
+| Each comparable role | glyph height / canvas height | measured | measured | measured | correction or reason |
+| Each comparable role | text-block height / box height | measured | measured | measured | correction or reason |
+| Each comparable role | line count and wrapping | observed | observed | observed | correction or reason |
+| Each comparable role | size ratio to body-node text | measured | measured | measured | correction or reason |
+
+Geometry record:
 
 | Region | Metric | Reference | First export | Final export | Action or reason |
 |---|---:|---:|---:|---:|---|
@@ -68,7 +92,7 @@ Create a compact comparison table before declaring the reproduction complete:
 | Each comparable row pair | row gap | measured | measured | measured | correction or reason |
 | Each comparable column pair | column gap | measured | measured | measured | correction or reason |
 
-Use normalized values and retain enough precision to reveal the direction of a difference. Include this table in the final response or save it as a reviewable artifact and link it. If image quality prevents reliable boundaries, report calibration as blocked; do not report the reproduction as verified.
+Use normalized values and retain enough precision to reveal the direction of a difference. Include both tables in the final response or save them as a reviewable artifact and link it. If image quality prevents reliable boundaries or glyph estimates, report the affected calibration as blocked; do not report the reproduction as verified.
 
 ### Sparse-layout failure
 
@@ -80,12 +104,12 @@ The final export passes when no comparable section has a confirmed, unexplained 
 
 Use the reference's own measurements as the target. Avoid universal pixel or percentage tolerances; raster resolution and line weight determine measurement uncertainty for each comparison.
 
-Correct the responsible geometry in this order:
+Correct the responsible layers in this order:
 
 1. canvas and overall diagram bounds;
-2. section heights and inter-section gaps;
-3. section padding and row baselines;
-4. node dimensions and peer gaps;
-5. connector points and annotations.
+2. typography roles, hierarchy, and wrapping;
+3. node dimensions and peer gaps;
+4. section heights, padding, baselines, and inter-section gaps;
+5. connector points and side annotations.
 
-Finish with a full-diagram review after every section-level record passes. The output should preserve the reference's local whitespace pattern and remain readable at thesis page size.
+Finish with a full-diagram review after the typography roles and every section-level geometry record pass. The output should preserve the reference's text hierarchy and local whitespace pattern at thesis page size.

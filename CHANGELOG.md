@@ -7,6 +7,7 @@
 - Add editable SVG vector import for external path assets.
 - Add native rounded-corner free lines for one-piece side braces.
 - Define outward-pointing brace tips and mandatory section-level whitespace calibration for reference reproduction.
+- Route workflow rules through canonical references, select side annotations from the source primitive, and calibrate typography by text role.
 - Add a monochrome academic workflow skill for Codex and Claude Code.
 - Add an original generic Chinese academic workflow fixture and focused tests.
 - Add current Codex MCP installation and user-level skill discovery support.
