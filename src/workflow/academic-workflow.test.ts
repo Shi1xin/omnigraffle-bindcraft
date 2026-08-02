@@ -39,13 +39,26 @@ test("academic workflow uses explicit top and bottom magnets", () => {
   }
 });
 
-test("section transitions and vector brace use publication-safe primitives", () => {
-  for (const line of fixture.free_lines) {
+test("section transitions and native brace use publication-safe primitives", () => {
+  const transitions = fixture.free_lines.filter((line) => line.id.startsWith("transition-"));
+  for (const line of transitions) {
     assert.equal(line.line_type, "straight", line.id);
     assert.equal(line.points.length, 2, line.id);
     assert.equal(line.points[0]?.x, 500, line.id);
     assert.equal(line.points[1]?.x, 500, line.id);
   }
-  assert.equal(fixture.vectors.length, 1);
-  assert.match(fixture.vectors[0]?.asset_path ?? "", /\.svg$/);
+  assert.equal(fixture.vectors.length, 0);
+  const brace = fixture.free_lines.find((line) => line.id === "brace-analysis");
+  assert.ok(brace);
+  const groupRight = Math.max(...fixture.groups.map((group) => group.x + group.width));
+  const braceXs = brace.points.map((point) => point.x);
+  assert.ok(Math.min(...braceXs) > groupRight, "fixture brace is on the right side");
+  assert.equal(brace.line_type, "straight");
+  assert.equal(brace.corner_radius, 20);
+  assert.equal(brace.points.length, 8);
+  assert.deepEqual(brace.points[3], brace.points[4], "duplicated center vertex keeps the cusp localized");
+  assert.equal(brace.head_type, "");
+  assert.equal(brace.tail_type, "");
+  assert.ok(isMonochrome(brace?.stroke_color));
+  assert.equal(brace?.stroke_thickness, 1.1);
 });

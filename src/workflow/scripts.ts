@@ -119,6 +119,7 @@ function graphicInfo(graphic, parentId) {
     info.tail_type = graphic.tailType;
     info.points = graphic.points.map(function(point) { return { x: point.x, y: point.y }; });
     info.bezier_points = graphic.bezierPoints.map(function(point) { return { x: point.x, y: point.y }; });
+    info.corner_radius = graphic.cornerRadius;
     info.source_magnet = graphic.tailMagnet;
     info.target_magnet = graphic.headMagnet;
     info.source_runtime_id = graphic.tail ? graphic.tail.id : null;
@@ -418,6 +419,7 @@ function applyFreeLine(item) {
   line.tailType = item.tail_type === undefined ? "" : item.tail_type;
   if (item.stroke_color !== undefined) line.strokeColor = item.stroke_color ? color(item.stroke_color) : null;
   if (item.stroke_thickness !== undefined) line.strokeThickness = item.stroke_thickness;
+  if (item.corner_radius !== undefined) line.cornerRadius = item.corner_radius;
   if (item.dashed !== undefined) line.strokePattern = item.dashed ? StrokeDash.all[1] : StrokeDash.all[0];
   line.shadowColor = null;
   if (item.line_type === "straight") line.lineType = LineType.Straight;
@@ -486,6 +488,7 @@ function applyVector(item) {
   }
   var previous = existing[item.id];
   var targetBounds = JSON.stringify({
+    renderer_version: 3,
     x: item.x,
     y: item.y,
     width: item.width,
@@ -513,6 +516,39 @@ function applyVector(item) {
   var stroke = has(item, "stroke_color") ? (item.stroke_color ? color(item.stroke_color) : null) : null;
   var strokeThickness = item.stroke_thickness === undefined ? 0 : item.stroke_thickness;
   var children = asset.paths.map(function(path, pathIndex) {
+    if (!path.closed) {
+      var line = cnvs.newLine();
+      var anchors = [vectorPoint(path.segments[0].start, item, asset)];
+      path.segments.forEach(function(segment) {
+        anchors.push(vectorPoint(segment.end, item, asset));
+      });
+      line.points = anchors;
+      line.lineType = LineType.Bezier;
+      var bezierPoints = [
+        anchors[0],
+        vectorPoint(path.segments[0].control1, item, asset),
+      ];
+      for (var segmentIndex = 1; segmentIndex < path.segments.length; segmentIndex += 1) {
+        bezierPoints.push(anchors[segmentIndex]);
+        bezierPoints.push(vectorPoint(path.segments[segmentIndex - 1].control2, item, asset));
+        bezierPoints.push(vectorPoint(path.segments[segmentIndex].control1, item, asset));
+      }
+      bezierPoints.push(anchors[anchors.length - 1]);
+      bezierPoints.push(vectorPoint(path.segments[path.segments.length - 1].control2, item, asset));
+      line.bezierPoints = bezierPoints;
+      line.headType = "None";
+      line.tailType = "None";
+      line.hopType = HopType.None;
+      line.strokeColor = stroke;
+      line.strokeThickness = strokeThickness;
+      line.strokeJoin = LineJoin.Miter;
+      line.strokeCap = LineCap.Butt;
+      line.shadowColor = null;
+      if (item.opacity !== undefined) line.opacity = item.opacity;
+      line.name = (item.name || item.id) + ":path:" + pathIndex;
+      if (item.layer_index !== undefined && cnvs.layers[item.layer_index]) line.layer = cnvs.layers[item.layer_index];
+      return line;
+    }
     var shape = cnvs.newShape();
     shape.shape = "Bezier";
     var controls = [];

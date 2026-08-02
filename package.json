@@ -12,7 +12,6 @@
     "dist",
     ".agents/skills/omnigraffle-workflow",
     ".claude/skills/sci-diagram.md",
-    "assets",
     "examples/*.json",
     "scripts/convert_icon.py",
     "scripts/install.sh",
