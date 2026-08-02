@@ -10,5 +10,5 @@
 - Add current Codex MCP installation and user-level skill discovery support.
 - Add a local workflow CLI fallback for sessions that have not loaded the MCP tools.
 - Add English and Simplified Chinese documentation.
-- Remove permission-limited reproduction fixtures and colorful showcase artifacts from the release tree.
+- Replace legacy showcase artifacts with a generic monochrome academic example.
 - Update runtime dependencies and clear the production dependency audit.

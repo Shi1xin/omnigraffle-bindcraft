@@ -171,8 +171,6 @@ Users can override these defaults when a figure requires a different visual syst
 
 [`examples/academic_workflow_zh.json`](examples/academic_workflow_zh.json) is an original generic Chinese academic roadmap. It demonstrates monochrome styling, stable IDs, top/bottom magnets, automatic hierarchical routing, centered section transitions, and an editable SVG brace.
 
-Reference images and reproductions with limited publication permission should remain outside the repository.
-
 ## Tools
 
 The MCP server exposes 39 tools across these groups:

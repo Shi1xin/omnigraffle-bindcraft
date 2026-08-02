@@ -171,8 +171,6 @@ apply_workflow(mode: upsert)
 
 [`examples/academic_workflow_zh.json`](examples/academic_workflow_zh.json) 是原创的通用中文学术路线图，展示单色样式、稳定 ID、上下磁点、自动层级路由、居中的区块间箭头和可编辑 SVG 括号。
 
-出版许可受限的参考图及其复刻产物应保存在仓库外部。
-
 ## 工具
 
 MCP Server 提供 39 个工具，覆盖：
