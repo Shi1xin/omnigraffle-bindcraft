@@ -7,6 +7,7 @@ import { registerExportTools } from "./export.js";
 import { registerScriptTools } from "./script.js";
 import { registerIconTools } from "./icons.js";
 import { registerPresetTools } from "./presets.js";
+import { registerWorkflowTools } from "./workflow.js";
 
 export function registerAllTools(server: McpServer) {
   registerDocumentTools(server);
@@ -17,4 +18,5 @@ export function registerAllTools(server: McpServer) {
   registerScriptTools(server);
   registerIconTools(server);
   registerPresetTools(server);
+  registerWorkflowTools(server);
 }

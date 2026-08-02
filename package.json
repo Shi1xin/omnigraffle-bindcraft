@@ -1,14 +1,31 @@
 {
   "name": "omnigraffle-mcp",
-  "version": "0.1.0",
-  "description": "MCP server for controlling OmniGraffle from Claude Code — create diagrams, flowcharts, and more via natural language",
+  "version": "0.2.0",
+  "description": "Agent-assisted editable monochrome academic diagrams in OmniGraffle",
   "type": "module",
   "main": "dist/index.js",
   "bin": {
-    "omnigraffle-mcp": "dist/index.js"
+    "omnigraffle-mcp": "dist/index.js",
+    "omnigraffle-workflow": "dist/workflow/cli.js"
   },
+  "files": [
+    "dist",
+    ".agents/skills/omnigraffle-workflow",
+    ".claude/skills/sci-diagram.md",
+    "assets",
+    "examples/*.json",
+    "scripts/convert_icon.py",
+    "scripts/install.sh",
+    "README.md",
+    "README.zh-CN.md",
+    "CHANGELOG.md",
+    "THIRD_PARTY_NOTICES.md",
+    "LICENSE"
+  ],
   "scripts": {
-    "build": "tsc",
+    "clean": "node -e \"require('node:fs').rmSync('dist', { recursive: true, force: true })\"",
+    "build": "npm run clean && tsc",
+    "test": "npm run build && node --test dist/workflow/*.test.js",
     "dev": "tsc --watch",
     "start": "node dist/index.js",
     "prepare": "tsc"
@@ -16,15 +33,26 @@
   "keywords": [
     "omnigraffle",
     "mcp",
-    "claude",
+    "academic-diagram",
+    "thesis",
+    "monochrome",
+    "vector",
     "diagram",
     "flowchart",
     "model-context-protocol",
     "macos",
     "automation"
   ],
-  "author": "",
+  "author": "Shi1xin and contributors",
   "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Shi1xin/omnigraffle-bindcraft.git"
+  },
+  "bugs": {
+    "url": "https://github.com/Shi1xin/omnigraffle-bindcraft/issues"
+  },
+  "homepage": "https://github.com/Shi1xin/omnigraffle-bindcraft#readme",
   "engines": {
     "node": ">=18.0.0"
   },
@@ -32,7 +60,7 @@
     "darwin"
   ],
   "dependencies": {
-    "@modelcontextprotocol/sdk": "^1.12.1",
+    "@modelcontextprotocol/sdk": "^1.30.0",
     "zod": "^3.25.67"
   },
   "devDependencies": {

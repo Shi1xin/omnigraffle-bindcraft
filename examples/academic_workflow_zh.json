@@ -1,0 +1,250 @@
+{
+  "version": 1,
+  "name": "通用论文技术路线图",
+  "canvas_size": {
+    "width": 1000,
+    "height": 1260
+  },
+  "groups": [
+    {
+      "id": "group-introduction",
+      "x": 120,
+      "y": 40,
+      "width": 760,
+      "height": 230,
+      "style": {
+        "fill_color": null,
+        "stroke_color": { "r": 0.15, "g": 0.15, "b": 0.15, "a": 1 },
+        "stroke_thickness": 1.2,
+        "dashed": true,
+        "shadow": false
+      }
+    },
+    {
+      "id": "group-theory",
+      "x": 120,
+      "y": 330,
+      "width": 760,
+      "height": 230,
+      "style": {
+        "fill_color": null,
+        "stroke_color": { "r": 0.15, "g": 0.15, "b": 0.15, "a": 1 },
+        "stroke_thickness": 1.2,
+        "dashed": true,
+        "shadow": false
+      }
+    },
+    {
+      "id": "group-empirical",
+      "x": 120,
+      "y": 620,
+      "width": 760,
+      "height": 300,
+      "style": {
+        "fill_color": null,
+        "stroke_color": { "r": 0.15, "g": 0.15, "b": 0.15, "a": 1 },
+        "stroke_thickness": 1.2,
+        "dashed": true,
+        "shadow": false
+      }
+    },
+    {
+      "id": "group-conclusion",
+      "x": 120,
+      "y": 980,
+      "width": 760,
+      "height": 220,
+      "style": {
+        "fill_color": null,
+        "stroke_color": { "r": 0.15, "g": 0.15, "b": 0.15, "a": 1 },
+        "stroke_thickness": 1.2,
+        "dashed": true,
+        "shadow": false
+      }
+    }
+  ],
+  "nodes": [
+    {
+      "id": "introduction-title",
+      "text": "绪论",
+      "x": 410,
+      "y": 65,
+      "width": 180,
+      "height": 48,
+      "magnets": [{ "x": 0, "y": -0.5 }, { "x": 0, "y": 0.5 }],
+      "style": { "fill_color": { "r": 1, "g": 1, "b": 1, "a": 1 }, "stroke_color": { "r": 0.12, "g": 0.12, "b": 0.12, "a": 1 }, "text_color": { "r": 0.08, "g": 0.08, "b": 0.08, "a": 1 }, "stroke_thickness": 1.2, "text_size": 18, "font_name": "STSongti-SC-Regular", "text_alignment": "center", "shadow": false }
+    },
+    {
+      "id": "research-background",
+      "text": "研究背景",
+      "x": 180,
+      "y": 175,
+      "width": 180,
+      "height": 48,
+      "magnets": [{ "x": 0, "y": -0.5 }, { "x": 0, "y": 0.5 }],
+      "style": { "fill_color": { "r": 1, "g": 1, "b": 1, "a": 1 }, "stroke_color": { "r": 0.12, "g": 0.12, "b": 0.12, "a": 1 }, "text_color": { "r": 0.08, "g": 0.08, "b": 0.08, "a": 1 }, "stroke_thickness": 1.1, "text_size": 14, "font_name": "STSongti-SC-Regular", "text_alignment": "center", "shadow": false }
+    },
+    {
+      "id": "research-question",
+      "text": "研究问题",
+      "x": 410,
+      "y": 175,
+      "width": 180,
+      "height": 48,
+      "magnets": [{ "x": 0, "y": -0.5 }, { "x": 0, "y": 0.5 }],
+      "style": { "fill_color": { "r": 1, "g": 1, "b": 1, "a": 1 }, "stroke_color": { "r": 0.12, "g": 0.12, "b": 0.12, "a": 1 }, "text_color": { "r": 0.08, "g": 0.08, "b": 0.08, "a": 1 }, "stroke_thickness": 1.1, "text_size": 14, "font_name": "STSongti-SC-Regular", "text_alignment": "center", "shadow": false }
+    },
+    {
+      "id": "research-design",
+      "text": "研究设计",
+      "x": 640,
+      "y": 175,
+      "width": 180,
+      "height": 48,
+      "magnets": [{ "x": 0, "y": -0.5 }, { "x": 0, "y": 0.5 }],
+      "style": { "fill_color": { "r": 1, "g": 1, "b": 1, "a": 1 }, "stroke_color": { "r": 0.12, "g": 0.12, "b": 0.12, "a": 1 }, "text_color": { "r": 0.08, "g": 0.08, "b": 0.08, "a": 1 }, "stroke_thickness": 1.1, "text_size": 14, "font_name": "STSongti-SC-Regular", "text_alignment": "center", "shadow": false }
+    },
+    {
+      "id": "theory-title",
+      "text": "文献与理论分析",
+      "x": 350,
+      "y": 355,
+      "width": 300,
+      "height": 48,
+      "magnets": [{ "x": 0, "y": -0.5 }, { "x": 0, "y": 0.5 }],
+      "style": { "fill_color": { "r": 1, "g": 1, "b": 1, "a": 1 }, "stroke_color": { "r": 0.12, "g": 0.12, "b": 0.12, "a": 1 }, "text_color": { "r": 0.08, "g": 0.08, "b": 0.08, "a": 1 }, "stroke_thickness": 1.2, "text_size": 18, "font_name": "STSongti-SC-Regular", "text_alignment": "center", "shadow": false }
+    },
+    {
+      "id": "literature-review",
+      "text": "文献综述",
+      "x": 180,
+      "y": 465,
+      "width": 180,
+      "height": 48,
+      "magnets": [{ "x": 0, "y": -0.5 }, { "x": 0, "y": 0.5 }],
+      "style": { "fill_color": { "r": 1, "g": 1, "b": 1, "a": 1 }, "stroke_color": { "r": 0.12, "g": 0.12, "b": 0.12, "a": 1 }, "text_color": { "r": 0.08, "g": 0.08, "b": 0.08, "a": 1 }, "stroke_thickness": 1.1, "text_size": 14, "font_name": "STSongti-SC-Regular", "text_alignment": "center", "shadow": false }
+    },
+    {
+      "id": "theoretical-mechanism",
+      "text": "理论机制",
+      "x": 410,
+      "y": 465,
+      "width": 180,
+      "height": 48,
+      "magnets": [{ "x": 0, "y": -0.5 }, { "x": 0, "y": 0.5 }],
+      "style": { "fill_color": { "r": 1, "g": 1, "b": 1, "a": 1 }, "stroke_color": { "r": 0.12, "g": 0.12, "b": 0.12, "a": 1 }, "text_color": { "r": 0.08, "g": 0.08, "b": 0.08, "a": 1 }, "stroke_thickness": 1.1, "text_size": 14, "font_name": "STSongti-SC-Regular", "text_alignment": "center", "shadow": false }
+    },
+    {
+      "id": "research-hypotheses",
+      "text": "研究假设",
+      "x": 640,
+      "y": 465,
+      "width": 180,
+      "height": 48,
+      "magnets": [{ "x": 0, "y": -0.5 }, { "x": 0, "y": 0.5 }],
+      "style": { "fill_color": { "r": 1, "g": 1, "b": 1, "a": 1 }, "stroke_color": { "r": 0.12, "g": 0.12, "b": 0.12, "a": 1 }, "text_color": { "r": 0.08, "g": 0.08, "b": 0.08, "a": 1 }, "stroke_thickness": 1.1, "text_size": 14, "font_name": "STSongti-SC-Regular", "text_alignment": "center", "shadow": false }
+    },
+    {
+      "id": "empirical-title",
+      "text": "实证分析",
+      "x": 410,
+      "y": 645,
+      "width": 180,
+      "height": 48,
+      "magnets": [{ "x": 0, "y": -0.5 }, { "x": 0, "y": 0.5 }],
+      "style": { "fill_color": { "r": 1, "g": 1, "b": 1, "a": 1 }, "stroke_color": { "r": 0.12, "g": 0.12, "b": 0.12, "a": 1 }, "text_color": { "r": 0.08, "g": 0.08, "b": 0.08, "a": 1 }, "stroke_thickness": 1.2, "text_size": 18, "font_name": "STSongti-SC-Regular", "text_alignment": "center", "shadow": false }
+    },
+    {
+      "id": "variable-construction",
+      "text": "变量构造",
+      "x": 160,
+      "y": 770,
+      "width": 160,
+      "height": 64,
+      "magnets": [{ "x": 0, "y": -0.5 }, { "x": 0, "y": 0.5 }],
+      "style": { "fill_color": { "r": 1, "g": 1, "b": 1, "a": 1 }, "stroke_color": { "r": 0.12, "g": 0.12, "b": 0.12, "a": 1 }, "text_color": { "r": 0.08, "g": 0.08, "b": 0.08, "a": 1 }, "stroke_thickness": 1.1, "text_size": 14, "font_name": "STSongti-SC-Regular", "text_alignment": "center", "shadow": false }
+    },
+    {
+      "id": "baseline-test",
+      "text": "基准检验",
+      "x": 340,
+      "y": 770,
+      "width": 160,
+      "height": 64,
+      "magnets": [{ "x": 0, "y": -0.5 }, { "x": 0, "y": 0.5 }],
+      "style": { "fill_color": { "r": 1, "g": 1, "b": 1, "a": 1 }, "stroke_color": { "r": 0.12, "g": 0.12, "b": 0.12, "a": 1 }, "text_color": { "r": 0.08, "g": 0.08, "b": 0.08, "a": 1 }, "stroke_thickness": 1.1, "text_size": 14, "font_name": "STSongti-SC-Regular", "text_alignment": "center", "shadow": false }
+    },
+    {
+      "id": "mechanism-test",
+      "text": "机制检验",
+      "x": 520,
+      "y": 770,
+      "width": 160,
+      "height": 64,
+      "magnets": [{ "x": 0, "y": -0.5 }, { "x": 0, "y": 0.5 }],
+      "style": { "fill_color": { "r": 1, "g": 1, "b": 1, "a": 1 }, "stroke_color": { "r": 0.12, "g": 0.12, "b": 0.12, "a": 1 }, "text_color": { "r": 0.08, "g": 0.08, "b": 0.08, "a": 1 }, "stroke_thickness": 1.1, "text_size": 14, "font_name": "STSongti-SC-Regular", "text_alignment": "center", "shadow": false }
+    },
+    {
+      "id": "robustness-test",
+      "text": "稳健性检验",
+      "x": 700,
+      "y": 770,
+      "width": 160,
+      "height": 64,
+      "magnets": [{ "x": 0, "y": -0.5 }, { "x": 0, "y": 0.5 }],
+      "style": { "fill_color": { "r": 1, "g": 1, "b": 1, "a": 1 }, "stroke_color": { "r": 0.12, "g": 0.12, "b": 0.12, "a": 1 }, "text_color": { "r": 0.08, "g": 0.08, "b": 0.08, "a": 1 }, "stroke_thickness": 1.1, "text_size": 14, "font_name": "STSongti-SC-Regular", "text_alignment": "center", "shadow": false }
+    },
+    {
+      "id": "conclusion-title",
+      "text": "结论与启示",
+      "x": 380,
+      "y": 1005,
+      "width": 240,
+      "height": 48,
+      "magnets": [{ "x": 0, "y": -0.5 }, { "x": 0, "y": 0.5 }],
+      "style": { "fill_color": { "r": 1, "g": 1, "b": 1, "a": 1 }, "stroke_color": { "r": 0.12, "g": 0.12, "b": 0.12, "a": 1 }, "text_color": { "r": 0.08, "g": 0.08, "b": 0.08, "a": 1 }, "stroke_thickness": 1.2, "text_size": 18, "font_name": "STSongti-SC-Regular", "text_alignment": "center", "shadow": false }
+    },
+    {
+      "id": "research-conclusion",
+      "text": "研究结论",
+      "x": 260,
+      "y": 1115,
+      "width": 180,
+      "height": 48,
+      "magnets": [{ "x": 0, "y": -0.5 }, { "x": 0, "y": 0.5 }],
+      "style": { "fill_color": { "r": 1, "g": 1, "b": 1, "a": 1 }, "stroke_color": { "r": 0.12, "g": 0.12, "b": 0.12, "a": 1 }, "text_color": { "r": 0.08, "g": 0.08, "b": 0.08, "a": 1 }, "stroke_thickness": 1.1, "text_size": 14, "font_name": "STSongti-SC-Regular", "text_alignment": "center", "shadow": false }
+    },
+    {
+      "id": "research-implications",
+      "text": "研究启示",
+      "x": 560,
+      "y": 1115,
+      "width": 180,
+      "height": 48,
+      "magnets": [{ "x": 0, "y": -0.5 }, { "x": 0, "y": 0.5 }],
+      "style": { "fill_color": { "r": 1, "g": 1, "b": 1, "a": 1 }, "stroke_color": { "r": 0.12, "g": 0.12, "b": 0.12, "a": 1 }, "text_color": { "r": 0.08, "g": 0.08, "b": 0.08, "a": 1 }, "stroke_thickness": 1.1, "text_size": 14, "font_name": "STSongti-SC-Regular", "text_alignment": "center", "shadow": false }
+    }
+  ],
+  "edges": [
+    { "id": "edge-introduction-background", "source_id": "introduction-title", "target_id": "research-background", "line_type": "orthogonal", "routing_mode": "auto", "source_magnet": 2, "target_magnet": 1, "head_type": "FilledArrow" },
+    { "id": "edge-introduction-question", "source_id": "introduction-title", "target_id": "research-question", "line_type": "orthogonal", "routing_mode": "auto", "source_magnet": 2, "target_magnet": 1, "head_type": "FilledArrow" },
+    { "id": "edge-introduction-design", "source_id": "introduction-title", "target_id": "research-design", "line_type": "orthogonal", "routing_mode": "auto", "source_magnet": 2, "target_magnet": 1, "head_type": "FilledArrow" },
+    { "id": "edge-theory-literature", "source_id": "theory-title", "target_id": "literature-review", "line_type": "orthogonal", "routing_mode": "auto", "source_magnet": 2, "target_magnet": 1, "head_type": "FilledArrow" },
+    { "id": "edge-theory-mechanism", "source_id": "theory-title", "target_id": "theoretical-mechanism", "line_type": "orthogonal", "routing_mode": "auto", "source_magnet": 2, "target_magnet": 1, "head_type": "FilledArrow" },
+    { "id": "edge-theory-hypotheses", "source_id": "theory-title", "target_id": "research-hypotheses", "line_type": "orthogonal", "routing_mode": "auto", "source_magnet": 2, "target_magnet": 1, "head_type": "FilledArrow" },
+    { "id": "edge-empirical-variable", "source_id": "empirical-title", "target_id": "variable-construction", "line_type": "orthogonal", "routing_mode": "auto", "source_magnet": 2, "target_magnet": 1, "head_type": "FilledArrow" },
+    { "id": "edge-empirical-baseline", "source_id": "empirical-title", "target_id": "baseline-test", "line_type": "orthogonal", "routing_mode": "auto", "source_magnet": 2, "target_magnet": 1, "head_type": "FilledArrow" },
+    { "id": "edge-empirical-mechanism", "source_id": "empirical-title", "target_id": "mechanism-test", "line_type": "orthogonal", "routing_mode": "auto", "source_magnet": 2, "target_magnet": 1, "head_type": "FilledArrow" },
+    { "id": "edge-empirical-robustness", "source_id": "empirical-title", "target_id": "robustness-test", "line_type": "orthogonal", "routing_mode": "auto", "source_magnet": 2, "target_magnet": 1, "head_type": "FilledArrow" },
+    { "id": "edge-conclusion-result", "source_id": "conclusion-title", "target_id": "research-conclusion", "line_type": "orthogonal", "routing_mode": "auto", "source_magnet": 2, "target_magnet": 1, "head_type": "FilledArrow" },
+    { "id": "edge-conclusion-implications", "source_id": "conclusion-title", "target_id": "research-implications", "line_type": "orthogonal", "routing_mode": "auto", "source_magnet": 2, "target_magnet": 1, "head_type": "FilledArrow" }
+  ],
+  "free_lines": [
+    { "id": "transition-introduction-theory", "points": [{ "x": 500, "y": 270 }, { "x": 500, "y": 330 }], "head_type": "FilledArrow", "line_type": "straight", "stroke_color": { "r": 0.12, "g": 0.12, "b": 0.12, "a": 1 }, "stroke_thickness": 1.2 },
+    { "id": "transition-theory-empirical", "points": [{ "x": 500, "y": 560 }, { "x": 500, "y": 620 }], "head_type": "FilledArrow", "line_type": "straight", "stroke_color": { "r": 0.12, "g": 0.12, "b": 0.12, "a": 1 }, "stroke_thickness": 1.2 },
+    { "id": "transition-empirical-conclusion", "points": [{ "x": 500, "y": 920 }, { "x": 500, "y": 980 }], "head_type": "FilledArrow", "line_type": "straight", "stroke_color": { "r": 0.12, "g": 0.12, "b": 0.12, "a": 1 }, "stroke_thickness": 1.2 }
+  ],
+  "vectors": [
+    { "id": "brace-analysis", "asset_path": "assets/curly-brace-right.svg", "x": 900, "y": 330, "width": 24, "height": 590, "fill_color": { "r": 0.12, "g": 0.12, "b": 0.12, "a": 1 }, "stroke_color": null, "stroke_thickness": 0, "name": "analysis-brace" }
+  ]
+}

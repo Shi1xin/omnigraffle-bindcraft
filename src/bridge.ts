@@ -22,7 +22,13 @@ function runOsascript(
 
 export async function evalOmniJS(code: string): Promise<string> {
   const escaped = JSON.stringify(code);
-  const jxa = `var app = Application("OmniGraffle"); app.evaluateJavascript(${escaped});`;
+  const jxa = [
+    'var app = Application("OmniGraffle");',
+    "app.activate();",
+    "if (app.documents.length > 0) { try { app.windows[0].index = 1; } catch (e) {} }",
+    "delay(0.1);",
+    `app.evaluateJavascript(${escaped});`,
+  ].join("\n");
   return runOsascript(jxa, "JavaScript");
 }
 
@@ -77,4 +83,9 @@ export async function readFileBase64(filePath: string): Promise<string> {
   const { readFile } = await import("node:fs/promises");
   const buf = await readFile(filePath);
   return buf.toString("base64");
+}
+
+export async function readFileText(filePath: string): Promise<string> {
+  const { readFile } = await import("node:fs/promises");
+  return readFile(filePath, "utf8");
 }

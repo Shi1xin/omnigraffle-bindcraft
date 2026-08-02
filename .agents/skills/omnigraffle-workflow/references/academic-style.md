@@ -1,0 +1,51 @@
+# Monochrome academic diagram style
+
+Use these defaults for thesis figures, research frameworks, technology roadmaps, and reference-image reproduction. A user request can override any visual choice.
+
+## Visual system
+
+- Use a white canvas with black or neutral-gray lines and text.
+- Use rectangles for section titles and content boxes; apply corner radius only when the reference uses it.
+- Use no shadows, gradients, textures, icons, or decorative illustrations. Set `shadow: false` explicitly on every group and node; omission can inherit OmniGraffle's current tool style.
+- Use 1.0–1.5 pt strokes for boxes and connectors; make title boxes slightly stronger only when hierarchy needs it.
+- Use dashed strokes for section containers and solid strokes for nodes and connectors.
+- Give section-container groups `fill_color: null`. Transparent containers preserve internal content across repeated upserts even when OmniGraffle changes stacking order.
+- Use one text family per script when possible. For Chinese academic figures, prefer an installed Songti or another thesis-compatible serif; verify the actual rendered font.
+- Use centered text for compact boxes. Increase box height or width before shrinking text below readable thesis size.
+- Keep all colors grayscale: each RGB color must satisfy `r = g = b`.
+
+## Layout
+
+- Establish the canvas, margins, section bands, and global center axis before placing nodes.
+- Use repeated widths, heights, row baselines, and inter-column gaps for peer nodes.
+- Keep major section transitions on one vertical axis unless the reference clearly uses another structure.
+- Separate dashed group backgrounds from title nodes so headings can be positioned precisely.
+- Reserve side margins for braces and phase labels before sizing the main content area.
+- Match the reference's information density and hierarchy while keeping text readable.
+
+## Connectors
+
+- Use top-center and bottom-center magnets for vertical parent-child relationships.
+- Use `routing_mode: "auto"` for geometry-driven trees and `explicit` for authored shared branches.
+- Use `free_lines` for arrows between dashed section boundaries.
+- Disable crossing hops by default; unexplained semicircles fail visual verification.
+- Inspect endpoints and bends after application. A valid model does not prove a visually aligned result.
+
+## Braces and annotations
+
+- Import tall side braces from an attributed SVG through `vectors`; use the repository brace asset where suitable and never generate the brace path ad hoc.
+- Declare brace fill, stroke, and thickness explicitly because SVG presentation attributes are not inherited by the workflow renderer. Use dark fill with no stroke for the repository's closed-silhouette brace asset; use no fill with a thin stroke only for open centerline assets.
+- Keep braces slender and continuous at the final rendered height.
+- Place phase labels as separate editable text nodes.
+- Verify SVG export contains paths and no bitmap fallback for vector-only elements.
+
+## Reference-image reproduction
+
+1. Inspect the complete reference and identify canvas ratio, group boundaries, title hierarchy, node rows, connector families, braces, labels, and typography.
+2. Reproduce the structural system with stable semantic IDs and original working assets.
+3. Apply and export a full-size PNG or PDF.
+4. Compare at matched scale, then inspect close crops around dense branches, section transitions, and braces.
+5. Correct node geometry, magnets, or line points according to the responsible layer.
+6. Repeat until the overall silhouette, hierarchy, alignment, density, and visual rhythm are credible.
+
+Keep private or permission-limited source images, transcriptions, and reproduction outputs in temporary or user-approved locations outside the public repository.

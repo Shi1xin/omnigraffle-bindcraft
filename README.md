@@ -1,64 +1,87 @@
 # omnigraffle-bindcraft
 
-OmniGraffle automation skill + MCP server for AI coding agents. Create publication-quality scientific diagrams, flowcharts, and architecture diagrams via natural language.
+English | [简体中文](README.zh-CN.md)
 
-<p align="center">
-  <img src="https://img.shields.io/badge/platform-macOS-blue" alt="macOS only">
-  <img src="https://img.shields.io/badge/OmniGraffle-7.x-purple" alt="OmniGraffle 7">
-  <img src="https://img.shields.io/badge/MCP-compatible-green" alt="MCP compatible">
-  <img src="https://img.shields.io/badge/icons-2658-teal" alt="2658 icons">
-  <img src="https://img.shields.io/badge/license-MIT-orange" alt="MIT License">
-</p>
+Agent-assisted, editable monochrome academic diagrams in OmniGraffle.
 
-<p align="center">
-  <img src="examples/demo_rag_pipeline.png" alt="Demo: RAG Pipeline" width="800">
-</p>
-<p align="center"><em>Example output — RAG-Enhanced LLM Pipeline diagram with Nature Standard palette, smart arrow routing, and semantic color categories</em></p>
+`omnigraffle-bindcraft` combines an MCP server with a semantic workflow skill for thesis figures, research frameworks, technology roadmaps, and other clean print-oriented diagrams. Agents can create the complete diagram, inspect the real OmniGraffle canvas, make precise corrections, and preserve later human edits.
 
-## Features
+![macOS](https://img.shields.io/badge/platform-macOS-blue)
+![OmniGraffle 7](https://img.shields.io/badge/OmniGraffle-7.x-purple)
+![MCP](https://img.shields.io/badge/MCP-compatible-green)
+![License](https://img.shields.io/badge/code_license-MIT-black)
 
-- **36 MCP tools** for full OmniGraffle control: shapes, connections, layout, export
-- **Smart arrow routing** — auto-selects straight / orthogonal / curved based on shape positions; hop-over arcs at crossings
-- **6 journal color palettes** — Nature, Science, Cell, Lancet, Minimal, Vibrant
-- **6 diagram templates** — experimental workflow, data pipeline, PRISMA, system architecture, ML pipeline, clinical trial
-- **2658 IconPark icons** across 38 categories
-- **Batch operations** — create dozens of shapes and connections in single calls
-- **Hub magnets** — distribute connection points to prevent arrow pile-ups
-- **Dual automation** — Omni Automation JS + JXA/AppleScript
+## Why this fork
+
+The original project provides broad diagram automation, palettes, templates, and icon tools. This fork adds a workflow specialized for academic figures:
+
+- monochrome, white-background, print-safe defaults;
+- native OmniGraffle shapes, lines, and editable Bezier paths;
+- stable semantic IDs stored in OmniGraffle `userData`;
+- deterministic endpoint magnets and explicit routing modes;
+- targeted updates that preserve manual canvas edits;
+- SVG vector assets for braces and other reusable ornaments;
+- apply, inspect, save/reopen, and PNG/PDF/SVG verification;
+- iterative correction instead of handing visual defects to the user.
+
+The server still exposes the original general-purpose palettes, templates, icons, and direct scripting tools. Academic workflow mode keeps those capabilities optional.
 
 ## Requirements
 
-- **macOS** (OmniGraffle is macOS-only)
-- **OmniGraffle 7** (Pro recommended for full scripting support)
-- **Node.js >= 18**
-- **Python 3** with `cairosvg` — for icon SVG-to-PNG conversion (optional, only needed for icons)
+- macOS
+- OmniGraffle 7.x; Pro is recommended for full automation support
+- Node.js 18 or newer
+- A compatible MCP client such as Codex, Claude Code, or WorkBuddy
+
+Python and CairoSVG are needed only for the optional IconPark conversion workflow.
 
 ## Installation
 
-### Quick install (auto-detects runtime)
+### Automatic local setup
 
 ```bash
-git clone https://github.com/Youn-17/omnigraffle-bindcraft.git
+git clone https://github.com/Shi1xin/omnigraffle-bindcraft.git
 cd omnigraffle-bindcraft
-npm install
 bash scripts/install.sh
 ```
 
-The install script auto-detects Claude Code, Codex, and WorkBuddy, then:
-- Builds the project
-- Adds the MCP server to each runtime's config
-- Copies the skill file to each runtime's skills directory
+The installer always installs dependencies and rebuilds the current source. It then:
 
-### Manual install
+- configures the `omnigraffle` MCP server for detected runtimes;
+- links the repository skill into `$HOME/.agents/skills` for Codex;
+- installs the standalone workflow skill for detected Claude Code or WorkBuddy setups.
 
-<details>
-<summary><b>Claude Code</b></summary>
+Restart the agent after installation.
+
+### Manual Codex setup
 
 ```bash
+git clone https://github.com/Shi1xin/omnigraffle-bindcraft.git
+cd omnigraffle-bindcraft
+npm install
 npm run build
+
+codex mcp add omnigraffle -- node "$(pwd)/dist/index.js"
+mkdir -p "$HOME/.agents/skills"
+ln -s "$(pwd)/.agents/skills/omnigraffle-workflow" \
+  "$HOME/.agents/skills/omnigraffle-workflow"
 ```
 
-Add to `~/.claude/settings.json`:
+Codex also discovers the repository skill automatically when a session starts anywhere inside this repository.
+
+### Manual Claude Code setup
+
+Build the project, add `dist/index.js` as a stdio MCP server named `omnigraffle`, and copy the standalone skill:
+
+```bash
+npm install
+npm run build
+mkdir -p "$HOME/.claude/skills"
+cp .claude/skills/sci-diagram.md \
+  "$HOME/.claude/skills/omnigraffle-workflow.md"
+```
+
+Example MCP entry for clients that use JSON configuration:
 
 ```json
 {
@@ -69,219 +92,132 @@ Add to `~/.claude/settings.json`:
     }
   }
 }
-```
-
-Install the skill:
-```bash
-cp .claude/skills/sci-diagram.md ~/.claude/skills/omnigraffle-bindcraft.md
-```
-
-</details>
-
-<details>
-<summary><b>WorkBuddy</b></summary>
-
-```bash
-npm run build
-```
-
-Add to `~/.workbuddy/.mcp.json`:
-
-```json
-{
-  "mcpServers": {
-    "omnigraffle": {
-      "command": "node",
-      "args": ["/absolute/path/to/omnigraffle-bindcraft/dist/index.js"]
-    }
-  }
-}
-```
-
-Install the skill:
-```bash
-cp .claude/skills/sci-diagram.md ~/.workbuddy/skills/omnigraffle-bindcraft.md
-```
-
-</details>
-
-<details>
-<summary><b>Codex</b></summary>
-
-```bash
-npm run build
-```
-
-Add to `~/.codex/config.json`:
-
-```json
-{
-  "mcpServers": {
-    "omnigraffle": {
-      "command": "node",
-      "args": ["/absolute/path/to/omnigraffle-bindcraft/dist/index.js"]
-    }
-  }
-}
-```
-
-</details>
-
-<details>
-<summary><b>Other MCP-compatible agents</b></summary>
-
-Any agent supporting the [Model Context Protocol](https://modelcontextprotocol.io/) can use this server. Add the MCP entry to your agent's config — the format is the same across runtimes.
-
-</details>
-
-### Set up IconPark icons (optional)
-
-```bash
-git clone https://github.com/bytedance/IconPark.git resources/iconpark
-pip install cairosvg
 ```
 
 ## Quick start
 
-Once installed, just describe what you want in natural language:
+Open OmniGraffle, start a new agent session, and invoke the workflow skill with task-specific inputs only:
 
+```text
+$omnigraffle-workflow
+
+Create a thesis technology roadmap from /path/to/outline.md.
+Use /path/to/reference.png as the visual reference.
+Save the editable document to /path/to/output.graffle.
 ```
-Create a RAG pipeline diagram in OmniGraffle with 10 components:
-User Query, Query Analyzer, Intent Router, Knowledge Retrieval,
-LLM Reasoning Core, Tool Executor, Evidence Checker,
-Response Generator, Safety Filter, Final Response.
-Use Nature palette. Export to Desktop.
+
+The skill owns the implementation details: semantic workflow JSON, stable IDs, monochrome styling, magnets, routing, vector assets, inspection, persistence checks, and export verification.
+
+If an already-running session has not loaded the MCP tools yet, the same operations are available through `node dist/workflow/cli.js --help`.
+
+## Semantic workflow
+
+The workflow model is a reviewable JSON document with these collections:
+
+| Collection | Purpose |
+|---|---|
+| `groups` | Dashed section containers and background regions |
+| `nodes` | Titles, labels, and content boxes |
+| `edges` | Relationships attached to source and target nodes |
+| `free_lines` | Section transitions and unattached annotations |
+| `vectors` | Editable SVG path assets imported as native Bezier shapes |
+| `images` | Raster assets when a bitmap is explicitly acceptable |
+
+Every object has a stable semantic `id`. `apply_workflow` writes the ID to OmniGraffle `userData`, and `inspect_workflow` reads the live canvas back into a semantic snapshot.
+
+```text
+outline or reference image
+        ↓
+semantic workflow JSON
+        ↓
+apply_workflow(mode: upsert)
+        ↓
+inspect the real OmniGraffle canvas
+        ↓
+targeted correction and verification
+        ↓
+human editing remains available
 ```
 
-See [`examples/demo_rag_pipeline.md`](examples/demo_rag_pipeline.md) for a full walkthrough.
+### Ownership modes
 
-## Tools (36)
+- `upsert` creates or updates submitted stable IDs and preserves unrelated graphics.
+- `replace_owned` also removes stale workflow-owned objects omitted from an authoritative complete model.
 
-### Document & Canvas (8)
+### Edge routing
 
-| Tool | Description |
-|------|-------------|
-| `get_document_info` | Get document name, path, canvases |
-| `create_document` | Create new document (optionally from template) |
-| `save_document` | Save current document |
-| `list_templates` | List all available OmniGraffle templates |
-| `create_canvas` | Create a new canvas |
-| `list_canvases` | List all canvases |
-| `switch_canvas` | Switch to a canvas by index |
-| `set_canvas_size` | Set canvas dimensions |
+| Mode | Behavior |
+|---|---|
+| `auto` | Recalculates the route from current node geometry and magnets on every apply |
+| `explicit` | Reapplies the exact `points` array |
+| `preserve_manual` | Preserves later path edits made directly in OmniGraffle |
 
-### Shapes (6)
+`source_magnet` and `target_magnet` select 1-based shape magnets. Academic top-to-bottom hierarchies normally use bottom-center to top-center attachments. Workflow-generated lines disable unexpected crossing hops by default.
 
-| Tool | Description |
-|------|-------------|
-| `create_shape` | Create a shape with type, position, size, text, and full styling |
-| `create_shapes_batch` | Create multiple shapes in one call |
-| `update_graphic` | Update any property of an existing graphic |
-| `delete_graphics` | Delete graphics by ID |
-| `get_graphics` | List all graphics with properties |
-| `clear_canvas` | Remove all graphics from canvas |
+## Academic defaults
 
-### Connections (4)
+- white canvas;
+- black or neutral-gray strokes and text;
+- equal RGB components for every declared color;
+- rectangular boxes and dashed section containers;
+- no shadows, gradients, icons, or decorative illustrations;
+- restrained line weights and readable thesis-scale typography;
+- SVG braces imported through `vectors` rather than raster images;
+- reference-image comparison at full-diagram and close-detail scales.
 
-| Tool | Description |
-|------|-------------|
-| `connect_shapes` | Connect two shapes with styled, auto-routed line |
-| `connect_shapes_batch` | Batch connect with smart routing (`line_type: "auto"`) |
-| `create_line` | Create a standalone line between points |
-| `set_magnets` | Set connection points on a shape for clean arrow distribution |
+Users can override these defaults when a figure requires a different visual system.
 
-### Layout & Organization (6)
+## Example model
 
-| Tool | Description |
-|------|-------------|
-| `auto_layout` | Apply automatic layout |
-| `align_graphics` | Align graphics (left/center/right/top/bottom) |
-| `create_layer` | Create a new layer |
-| `list_layers` | List all layers |
-| `group_graphics` | Group graphics together |
-| `ungroup` | Ungroup a group |
+[`examples/academic_workflow_zh.json`](examples/academic_workflow_zh.json) is an original generic Chinese academic roadmap. It demonstrates monochrome styling, stable IDs, top/bottom magnets, automatic hierarchical routing, centered section transitions, and an editable SVG brace.
 
-### Icons (5)
+Reference images and reproductions with limited publication permission should remain outside the repository.
 
-| Tool | Description |
-|------|-------------|
-| `search_icons` | Search 2658 IconPark icons by keyword |
-| `list_icon_categories` | List all 38 icon categories |
-| `suggest_icons` | Get icon suggestions for a scientific context |
-| `insert_icon` | Insert a colored icon onto the canvas |
-| `create_node_with_icon` | Create a labeled shape with an icon inside |
+## Tools
 
-### Palettes & Templates (4)
+The MCP server exposes 39 tools across these groups:
 
-| Tool | Description |
-|------|-------------|
-| `list_palettes` | List all 6 scientific color palettes |
-| `get_palette` | Get a palette's full color values |
-| `list_diagram_templates` | List all 6 diagram templates |
-| `get_diagram_template` | Get a template's nodes, icons, and palette |
+- document and canvas management;
+- shape creation and editing;
+- connections, magnets, and layout;
+- semantic workflow apply and inspection;
+- PNG, PDF, and SVG export;
+- Omni Automation JavaScript, JXA, and AppleScript;
+- optional palettes, templates, and IconPark helpers.
 
-### Export & Scripting (4)
+## Verification
 
-| Tool | Description |
-|------|-------------|
-| `export_canvas` | Export to PNG, PDF, or SVG |
-| `run_omni_js` | Execute Omni Automation JavaScript |
-| `run_jxa` | Execute JXA code |
-| `run_applescript` | Execute AppleScript |
+Repository tests cover schema constraints, routing behavior, snapshot output, SVG parsing, monochrome fixture rules, endpoint magnets, and section transitions.
 
-## Smart arrow routing
-
-The `connect_shapes_batch` tool supports `line_type: "auto"` which automatically picks the best routing:
-
-| Shape relationship | Auto-selected type | Why |
-|---|---|---|
-| Same column (Δx < 60px) | `straight` | Clean vertical drop |
-| Same row (Δy < 30px) | `straight` | Direct horizontal |
-| Cross-column & cross-row | `orthogonal` | Right-angle turns |
-| Target above source | `curved` | Avoids overlap with forward flow |
-
-All connections automatically get `HopType.Round` for clean crossing arcs.
-
-## Color palettes
-
-| Palette | Best for | Style |
-|---------|----------|-------|
-| `nature` | General science papers | Clean, high-contrast, colorblind-safe |
-| `science` | Bold research graphics | Vivid but balanced |
-| `cell` | Biology, life sciences | Elegant muted tones |
-| `lancet` | Clinical, medical | Professional ocean blue + orange |
-| `minimal` | Grayscale print | Maximum print compatibility |
-| `vibrant` | Posters, presentations | High-saturation, eye-catching |
-
-## Architecture
-
+```bash
+npm test
+npm audit --omit=dev
+npm pack --dry-run
 ```
-AI Agent  <── MCP Protocol ──>  MCP Server (Node.js)
-                                      │
-                        ┌─────────────┼─────────────┐
-                        │             │             │
-                  Omni Automation   JXA/AS      IconPark
-                  (evaluateJS)    (osascript)   (cairosvg)
-                        │             │             │
-                        └──────┬──────┘      SVG → PNG
-                               │
-                          OmniGraffle 7
-```
+
+Real diagram work also requires application-level checks: apply to OmniGraffle, inspect the live canvas, save/reopen, export, and visually review the complete figure and dense details.
+
+## Security
+
+This server controls a local OmniGraffle application. The `run_omni_js`, `run_jxa`, and `run_applescript` tools can execute supplied automation code on the Mac. Install from a trusted checkout, review agent actions, and use normal MCP approval and sandbox controls.
 
 ## Development
 
 ```bash
-npm run dev    # Watch mode — recompiles on changes
-npm run build  # One-time build
-npm start      # Run the server directly
+npm install
+npm run dev
+npm test
 ```
 
-## License
+Key implementation files:
 
-MIT
+- `src/workflow/model.ts` — semantic model schema
+- `src/workflow/scripts.ts` — apply and inspect automation
+- `src/workflow/svg.ts` — SVG path parsing and native vector import
+- `.agents/skills/omnigraffle-workflow/` — Codex workflow skill and references
 
-## Credits
+## License and credits
 
-- [IconPark](https://github.com/bytedance/IconPark) by ByteDance — 2658 high-quality SVG icons
-- [OmniGraffle](https://www.omnigroup.com/omnigraffle) by The Omni Group
-- [Model Context Protocol](https://modelcontextprotocol.io/) by Anthropic
+The project code is released under the MIT License. Third-party assets keep their own licenses; see [`THIRD_PARTY_NOTICES.md`](THIRD_PARTY_NOTICES.md).
+
+This repository is a fork of [Youn-17/omnigraffle-bindcraft](https://github.com/Youn-17/omnigraffle-bindcraft). It also integrates with [OmniGraffle](https://www.omnigroup.com/omnigraffle), the [Model Context Protocol](https://modelcontextprotocol.io/), and optional [IconPark](https://github.com/bytedance/IconPark) resources.

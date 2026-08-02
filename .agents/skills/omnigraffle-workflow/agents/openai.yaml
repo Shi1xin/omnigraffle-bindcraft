@@ -1,0 +1,4 @@
+interface:
+  display_name: "OmniGraffle Workflow"
+  short_description: "Create editable monochrome academic OmniGraffle diagrams"
+  default_prompt: "Use $omnigraffle-workflow to create or precisely refine an editable monochrome academic diagram."
