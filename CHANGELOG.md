@@ -4,7 +4,8 @@
 
 - Add stable-ID semantic workflow models with apply and inspect operations.
 - Add deterministic endpoint magnets and `auto`, `explicit`, and `preserve_manual` routing modes.
-- Add editable SVG vector import for braces and other path assets.
+- Add editable SVG vector import for external path assets.
+- Add native rounded-corner free lines for one-piece side braces.
 - Add a monochrome academic workflow skill for Codex and Claude Code.
 - Add an original generic Chinese academic workflow fixture and focused tests.
 - Add current Codex MCP installation and user-level skill discovery support.

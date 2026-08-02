@@ -1,6 +1,6 @@
 ---
 name: omnigraffle-workflow
-description: Create, reproduce, inspect, and precisely refine editable monochrome academic diagrams in OmniGraffle. Use for thesis figures, research frameworks, technology roadmaps, arrow repair, SVG vector assets, agent-human editing, and verified exports.
+description: Create and refine editable monochrome academic diagrams in OmniGraffle. Use for thesis figures, research frameworks, technology roadmaps, reference reproduction, arrow repair, and verified exports.
 ---
 
 # OmniGraffle Academic Workflow
@@ -23,7 +23,7 @@ Build and repair publication-ready academic diagrams through the omnigraffle-bin
    - containers in `groups`;
    - text boxes in `nodes`;
    - attached relationships in `edges`;
-   - section transitions in `free_lines`;
+   - section transitions and native side braces in `free_lines`;
    - SVG path assets in `vectors`.
 3. Use `upsert` for mixed agent-human editing. Use `replace_owned` only with complete ownership coverage.
 4. Apply the model and call `inspect_workflow` on the same canvas.
@@ -40,9 +40,10 @@ Build and repair publication-ready academic diagrams through the omnigraffle-bin
 - Use `routing_mode: "auto"` for geometry-driven trees, `explicit` for exact shared branches, and `preserve_manual` for editor-owned paths.
 - Use `HopType.None` unless bridge notation is explicitly requested.
 
-## Vectors and human edits
+## Braces, vectors, and human edits
 
-- Import tall side braces from an attributed external SVG through `vectors`; never rasterize a vector requirement or draw the brace path by hand.
+- Build tall side braces as one native eight-point `free_line` with `line_type: "straight"`, blank arrowheads, and `corner_radius: 20`; orient the indentation toward the grouped content.
+- Import external ornaments through `vectors` when native lines and shapes cannot represent them; keep vector requirements out of `images`.
 - Preserve unrelated and manually created graphics with `upsert`.
 - Submit the smallest workflow subset for targeted updates and omit unchanged `preserve_manual` edges.
 - Read intentional human edits back with `inspect_workflow` before making them durable in the model.

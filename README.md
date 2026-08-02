@@ -20,7 +20,7 @@ The original project provides broad diagram automation, palettes, templates, and
 - stable semantic IDs stored in OmniGraffle `userData`;
 - deterministic endpoint magnets and explicit routing modes;
 - targeted updates that preserve manual canvas edits;
-- SVG vector assets for braces and other reusable ornaments;
+- native rounded-corner side braces and editable SVG ornaments;
 - apply, inspect, save/reopen, and PNG/PDF/SVG verification;
 - iterative correction instead of handing visual defects to the user.
 
@@ -106,7 +106,7 @@ Use /path/to/reference.png as the visual reference.
 Save the editable document to /path/to/output.graffle.
 ```
 
-The skill owns the implementation details: semantic workflow JSON, stable IDs, monochrome styling, magnets, routing, vector assets, inspection, persistence checks, and export verification.
+The skill owns the implementation details: semantic workflow JSON, stable IDs, monochrome styling, magnets, routing, native annotations, vector assets, inspection, persistence checks, and export verification.
 
 If an already-running session has not loaded the MCP tools yet, the same operations are available through `node dist/workflow/cli.js --help`.
 
@@ -119,7 +119,7 @@ The workflow model is a reviewable JSON document with these collections:
 | `groups` | Dashed section containers and background regions |
 | `nodes` | Titles, labels, and content boxes |
 | `edges` | Relationships attached to source and target nodes |
-| `free_lines` | Section transitions and unattached annotations |
+| `free_lines` | Section transitions, native rounded-corner braces, and unattached annotations |
 | `vectors` | Editable SVG path assets imported as native Bezier shapes |
 | `images` | Raster assets when a bitmap is explicitly acceptable |
 
@@ -162,14 +162,15 @@ human editing remains available
 - rectangular boxes and dashed section containers;
 - no shadows, gradients, icons, or decorative illustrations;
 - restrained line weights and readable thesis-scale typography;
-- SVG braces imported through `vectors` rather than raster images;
+- one-piece native side braces built from rounded-corner polylines;
+- external SVG ornaments imported through `vectors` when needed;
 - reference-image comparison at full-diagram and close-detail scales.
 
 Users can override these defaults when a figure requires a different visual system.
 
 ## Example model
 
-[`examples/academic_workflow_zh.json`](examples/academic_workflow_zh.json) is an original generic Chinese academic roadmap. It demonstrates monochrome styling, stable IDs, top/bottom magnets, automatic hierarchical routing, centered section transitions, and an editable SVG brace.
+[`examples/academic_workflow_zh.json`](examples/academic_workflow_zh.json) is an original generic Chinese academic roadmap. It demonstrates monochrome styling, stable IDs, top/bottom magnets, automatic hierarchical routing, centered section transitions, and an editable native side brace.
 
 ## Tools
 

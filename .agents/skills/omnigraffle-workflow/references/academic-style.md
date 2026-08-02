@@ -22,6 +22,7 @@ Use these defaults for thesis figures, research frameworks, technology roadmaps,
 - Separate dashed group backgrounds from title nodes so headings can be positioned precisely.
 - Reserve side margins for braces and phase labels before sizing the main content area.
 - Match the reference's information density and hierarchy while keeping text readable.
+- For reproduction, derive section heights, padding, and gaps from normalized reference measurements. Do not substitute generic spacious defaults for a dense source figure.
 
 ## Connectors
 
@@ -33,19 +34,21 @@ Use these defaults for thesis figures, research frameworks, technology roadmaps,
 
 ## Braces and annotations
 
-- Import tall side braces from an attributed SVG through `vectors`; use the repository brace asset where suitable and never generate the brace path ad hoc.
-- Declare brace fill, stroke, and thickness explicitly because SVG presentation attributes are not inherited by the workflow renderer. Use dark fill with no stroke for the repository's closed-silhouette brace asset; use no fill with a thin stroke only for open centerline assets.
-- Keep braces slender and continuous at the final rendered height.
+- Build a tall side brace as one native `free_line` with eight ordered points, `line_type: "straight"`, blank arrowheads, and `corner_radius: 20`.
+- Keep the two long arms straight. Concentrate rounding at the two ends and around the center indentation by extending only the straight arm intervals when the brace height changes.
+- Use a thin monochrome stroke and keep the brace continuous at the final rendered height.
+- Orient every side brace inward: a brace on the left opens right toward the grouped content; a brace on the right opens left.
 - Place phase labels as separate editable text nodes.
-- Verify SVG export contains paths and no bitmap fallback for vector-only elements.
+- Use `vectors` for external SVG ornaments when a native line or shape cannot represent them, then verify SVG export contains paths and no bitmap fallback.
 
 ## Reference-image reproduction
 
 1. Inspect the complete reference and identify canvas ratio, group boundaries, title hierarchy, node rows, connector families, braces, labels, and typography.
-2. Reproduce the structural system with stable semantic IDs and original working assets.
-3. Apply and export a full-size PNG or PDF.
-4. Compare at matched scale, then inspect close crops around dense branches, section transitions, and braces.
-5. Correct node geometry, magnets, or line points according to the responsible layer.
-6. Repeat until the overall silhouette, hierarchy, alignment, density, and visual rhythm are credible.
+2. Measure normalized section heights, content bounds, inner padding, row gaps, and inter-section gaps using [reference-layout-calibration.md](reference-layout-calibration.md).
+3. Reproduce the structural system with stable semantic IDs and original working assets.
+4. Apply and export a full-size PNG or PDF.
+5. Compare at matched scale, then inspect close crops around dense branches, section transitions, and braces.
+6. Correct node geometry, magnets, line points, section padding, or brace direction according to the responsible layer.
+7. Repeat until the overall silhouette, hierarchy, whitespace distribution, alignment, density, and visual rhythm are credible.
 
 Keep private or permission-limited source images, transcriptions, and reproduction outputs in temporary or user-approved locations outside the public repository.

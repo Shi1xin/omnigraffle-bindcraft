@@ -34,27 +34,30 @@ Moving a correctly positioned target can align one endpoint while breaking the g
 
 A half-circle on a line usually represents a crossing hop. Workflow edges and free lines should use `HopType.None` unless the user explicitly requests bridge notation. Confirm the final rendering because crossings can be created or removed as nodes move.
 
-## Tall side braces and other SVG assets
+## Native side braces
 
-Use a sourced, slender SVG brace through `vectors`. This keeps the result as editable OmniGraffle Bezier paths.
+- Represent a tall grouping brace as one native `free_line` with eight ordered points, `line_type: "straight"`, blank arrowheads, and `corner_radius: 20`.
+- Extend the straight arm intervals to change height. Keep the end offsets and center indentation local so the long arms remain straight.
+- Orient the indentation toward the grouped content: a left-side brace opens right and a right-side brace opens left.
+- Inspect the live object and a publication-scale crop. Reject overlaps, doubled strokes, discontinuities, outward orientation, or a silhouette that no longer reads as a brace.
 
-- Reference the external SVG with the supported `asset_path` field in a `vectors` item. Do not write a brace path by hand in model JSON.
-- Prefer the repository asset `assets/curly-brace-right.svg` when it fits the diagram. Reuse it for the opposite side with rotation when needed; do not generate a substitute brace SVG during the task.
-- Declare `fill_color`, `stroke_color`, and `stroke_thickness` explicitly because SVG source styling is not carried into the workflow model automatically.
-- For an open centerline brace, use `fill_color: null` with a visible thin stroke. For the repository's `assets/curly-brace-right.svg`, which contains thin closed silhouettes, use a dark grayscale fill with `stroke_color: null` and `stroke_thickness: 0`.
-- Keep the SVG source or its durable repository path available.
-- Record source and license when the asset comes from an external library.
-- Fit the vector with model `x`, `y`, `width`, and `height`; preserve a visually slender aspect ratio.
-- Use `images` only when a bitmap is explicitly acceptable.
-- Never claim vector fidelity from a raster preview or from an SVG embedded as an image object.
+## External SVG assets
+
+- Reference a durable SVG file with `asset_path` in a `vectors` item and declare its fill, stroke, and thickness explicitly.
+- Open SVG paths must become native OmniGraffle `Line` objects with Bezier control points. Closed paths may become Bezier `Shape` objects.
+- Record source and license for third-party assets and keep their aspect ratio visually appropriate.
+- Use `images` only when a bitmap is explicitly acceptable. A raster preview or an SVG embedded as an image object does not satisfy a vector requirement.
 
 The current SVG path parser handles `M`, `L`, `H`, `V`, `C`, `S`, `Q`, `T`, `Z`, and transforms. Convert unsupported arc commands such as `A` into cubic paths before import.
 
 ## Vector verification
 
 1. Inspect the OmniGraffle object type and confirm it is a native path/Bezier object.
+   - Open source paths must inspect as `type: "Line"` and `line_type: "bezier"`.
+   - Closed source paths may inspect as Bezier `Shape` objects.
 2. Export SVG.
-3. Confirm the brace or ornament appears as `<path>` content.
+3. Confirm the ornament appears as `<path>` content.
 4. Confirm a vector-only diagram contains no unexpected `<image>` elements.
-5. Confirm the snapshot style matches the SVG topology and the raster preview shows a continuous slender brace rather than a heavy filled wedge or an invisible path.
+5. Confirm the snapshot style matches the SVG topology and the raster preview matches the intended silhouette.
 6. Zoom in and visually inspect stroke continuity, joins, clipping, and scale.
+7. Trace both endpoints of an open source path in a close crop. Any extra segment joining them is a synthetic closure edge and fails verification.

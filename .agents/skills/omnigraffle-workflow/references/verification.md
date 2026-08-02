@@ -46,18 +46,22 @@ Export at least one full-diagram PNG or PDF for visual review. Create close crop
 
 When a reference image exists, compare the export at a matched scale. Review overall silhouette and section proportions before close-detail inspection.
 
+Record the reference and export geometry in normalized canvas coordinates. Resolve material differences in section heights, outer bounds, inner padding, peer-row gaps, inter-section gaps, and occupancy before accepting the reproduction.
+
 Check:
 
 - node rows, columns, centers, and spacing;
 - arrow attachment sides and center alignment;
 - shared branch levels and orthogonal bends;
 - absence of unexpected crossing hops;
-- complete, continuous, slender side braces;
+- native side braces represented by one continuous eight-point line with `corner_radius: 20`, blank arrowheads, straight arms, and no overlaps;
+- inward-facing side braces: left braces open right and right braces open left;
 - text wrapping, clipping, and hierarchy;
 - dashed container continuity and layer order.
 - reference hierarchy, density, alignment, and visual rhythm.
+- reference section occupancy, padding, row gaps, and inter-section whitespace.
 
-For vector-sensitive work, export SVG and inspect its structure. Required vector ornaments should produce paths. Unexpected `<image>` elements fail a vector-only requirement.
+When external vectors are used, export SVG and inspect its structure. Required vector ornaments should produce paths. Unexpected `<image>` elements fail a vector-only requirement. For an open SVG source, inspect the live object as a Bezier `Line` and confirm the exported path has no close-path command or synthetic return segment.
 
 ## Repository checks
 
