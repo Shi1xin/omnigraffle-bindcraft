@@ -17,11 +17,9 @@ The original project provides broad diagram automation, palettes, templates, and
 
 - monochrome, white-background, print-safe defaults;
 - native OmniGraffle shapes, lines, and editable Bezier paths;
-- stable semantic IDs stored in OmniGraffle `userData`;
-- deterministic endpoint magnets and explicit routing modes;
-- targeted updates that preserve manual canvas edits;
-- native rounded-corner side braces and editable SVG ornaments;
-- apply, inspect, save/reopen, and PNG/PDF/SVG verification;
+- semantic round-trip updates that preserve manual canvas edits;
+- editable side annotations and SVG ornaments;
+- real-application inspection, persistence, and export verification;
 - iterative correction instead of handing visual defects to the user.
 
 The server still exposes the original general-purpose palettes, templates, icons, and direct scripting tools. Academic workflow mode keeps those capabilities optional.
@@ -106,31 +104,20 @@ Use /path/to/reference.png as the visual reference.
 Save the editable document to /path/to/output.graffle.
 ```
 
-The skill owns the implementation details: semantic workflow JSON, stable IDs, monochrome styling, magnets, routing, native annotations, vector assets, inspection, persistence checks, and export verification.
+The skill loads the model, style, calibration, diagnostics, and verification references needed for the task. Prompts only need task-specific content, source assets, and output paths.
 
 If an already-running session has not loaded the MCP tools yet, the same operations are available through `node dist/workflow/cli.js --help`.
 
 ## Semantic workflow
 
-The workflow model is a reviewable JSON document with these collections:
-
-| Collection | Purpose |
-|---|---|
-| `groups` | Dashed section containers and background regions |
-| `nodes` | Titles, labels, and content boxes |
-| `edges` | Relationships attached to source and target nodes |
-| `free_lines` | Section transitions, native rounded-corner braces, and unattached annotations |
-| `vectors` | Editable SVG path assets imported as native Bezier shapes |
-| `images` | Raster assets when a bitmap is explicitly acceptable |
-
-Every object has a stable semantic `id`. `apply_workflow` writes the ID to OmniGraffle `userData`, and `inspect_workflow` reads the live canvas back into a semantic snapshot.
+The workflow model is a reviewable JSON document that can be applied, inspected, revised, and edited directly in OmniGraffle. See the canonical [semantic workflow model](.agents/skills/omnigraffle-workflow/references/workflow-model.md) for collections, identity, ownership, routing, and human-edit persistence.
 
 ```text
 outline or reference image
         ↓
 semantic workflow JSON
         ↓
-apply_workflow(mode: upsert)
+apply_workflow
         ↓
 inspect the real OmniGraffle canvas
         ↓
@@ -138,21 +125,6 @@ targeted correction and verification
         ↓
 human editing remains available
 ```
-
-### Ownership modes
-
-- `upsert` creates or updates submitted stable IDs and preserves unrelated graphics.
-- `replace_owned` also removes stale workflow-owned objects omitted from an authoritative complete model.
-
-### Edge routing
-
-| Mode | Behavior |
-|---|---|
-| `auto` | Recalculates the route from current node geometry and magnets on every apply |
-| `explicit` | Reapplies the exact `points` array |
-| `preserve_manual` | Preserves later path edits made directly in OmniGraffle |
-
-`source_magnet` and `target_magnet` select 1-based shape magnets. Academic top-to-bottom hierarchies normally use bottom-center to top-center attachments. Workflow-generated lines disable unexpected crossing hops by default.
 
 ## Academic defaults
 
@@ -162,15 +134,15 @@ human editing remains available
 - rectangular boxes and dashed section containers;
 - no shadows, gradients, icons, or decorative illustrations;
 - restrained line weights and readable thesis-scale typography;
-- one-piece native side braces whose center tips point outward;
+- editable side annotations selected from the reference primitive and semantic role;
 - external SVG ornaments imported through `vectors` when needed;
-- reference-image comparison with numeric section-whitespace calibration at full-diagram and close-detail scales.
+- reference-image comparison with typography and section-whitespace calibration at full-diagram and close-detail scales.
 
 Users can override these defaults when a figure requires a different visual system.
 
 ## Example model
 
-[`examples/academic_workflow_zh.json`](examples/academic_workflow_zh.json) is an original generic Chinese academic roadmap. It demonstrates monochrome styling, stable IDs, top/bottom magnets, automatic hierarchical routing, centered section transitions, and an editable native side brace.
+[`examples/academic_workflow_zh.json`](examples/academic_workflow_zh.json) is an original generic Chinese academic roadmap demonstrating the editable semantic workflow.
 
 ## Tools
 
@@ -194,7 +166,7 @@ npm audit --omit=dev
 npm pack --dry-run
 ```
 
-Real diagram work also requires application-level checks: apply to OmniGraffle, inspect the live canvas, save/reopen, export, and visually review the complete figure and dense details.
+Real diagram work follows the canonical [application verification procedure](.agents/skills/omnigraffle-workflow/references/verification.md).
 
 ## Security
 
@@ -214,6 +186,7 @@ Key implementation files:
 - `src/workflow/scripts.ts` — apply and inspect automation
 - `src/workflow/svg.ts` — SVG path parsing and native vector import
 - `.agents/skills/omnigraffle-workflow/` — Codex workflow skill and references
+- `.agents/skills/omnigraffle-workflow/references/reference-layout-calibration.md` — reference typography and geometry calibration
 
 ## License and credits
 

@@ -23,23 +23,37 @@ Moving a correctly positioned target can align one endpoint while breaking the g
 ## Hierarchical routing
 
 - Use top and bottom magnets for vertical parent-child relationships.
-- Prefer `routing_mode: "auto"` for geometry-driven trees and flowcharts.
+- Select route ownership from the canonical routing table in [workflow-model.md](workflow-model.md).
 - Vertically stacked one-to-one nodes should share a center axis when the visual design calls for a straight connector.
 - Sibling edges from one parent should share a branch level when the siblings share a row.
-- Use `explicit` only when exact branch points are part of the authored design.
-- Use `preserve_manual` when an editor will own later path bends in OmniGraffle.
 - Inspect after every repair; a logically valid orthogonal path can still overlap a border, title, or adjacent node.
 
 ## Line hops
 
 A half-circle on a line usually represents a crossing hop. Workflow edges and free lines should use `HopType.None` unless the user explicitly requests bridge notation. Confirm the final rendering because crossings can be created or removed as nodes move.
 
-## Native side braces
+## Side-annotation selection
 
-- Represent a tall grouping brace as one native `free_line` with eight ordered points, `line_type: "straight"`, blank arrowheads, and `corner_radius: 20`.
+Classify the source primitive before constructing it. A line beside several sections may express grouping, aggregation, or a connection to an external label.
+
+| Source primitive | Semantic role | Native construction |
+|---|---|---|
+| Standalone phase label | Names one phase without grouping or connection | One editable text node with no side line |
+| Curly grouping brace | One label names a continuous span | One rounded polyline `free_line` with blank arrowheads |
+| Square bracket | One label covers a bounded span | One orthogonal or straight-polyline `free_line` |
+| Vertical aggregation bus with midpoint arrow | Several sections feed one external category | One unheaded bus/bracket `free_line` plus one horizontal arrow `free_line` |
+| Plain side connector | A direct relation or annotation | One `free_line` with the required arrowhead |
+
+Match the source silhouette and orientation when a reference exists. For an unreferenced grouping brace, place the center tip on the label side, away from the grouped content.
+
+### Curly-brace construction
+
+Use this recipe only after identifying a curly grouping brace:
+
+- Use one native `free_line` with eight ordered points, `line_type: "straight"`, blank arrowheads, and `corner_radius: 20`.
 - Extend the straight arm intervals to change height. Keep the end offsets and center indentation local so the long arms remain straight.
-- Point the center tip outward, away from the grouped content. For a left-side brace, `center_tip_x < arm_x`; for a right-side brace, `center_tip_x > arm_x`. Verify this invariant from the submitted points and the live snapshot instead of inferring direction from the words “left brace” or “right brace.”
-- Inspect the live object and a publication-scale crop. Reject inward-pointing tips, overlaps, doubled strokes, discontinuities, or a silhouette that no longer reads as a brace.
+- For a left-side brace with its label on the left, use `center_tip_x < arm_x`; for the mirrored right-side case, use `center_tip_x > arm_x`.
+- Inspect the live object and a publication-scale crop for overlaps, doubled strokes, discontinuities, and an incorrect silhouette.
 
 ## External SVG assets
 

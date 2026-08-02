@@ -12,6 +12,7 @@ Use these defaults for thesis figures, research frameworks, technology roadmaps,
 - Give section-container groups `fill_color: null`. Transparent containers preserve internal content across repeated upserts even when OmniGraffle changes stacking order.
 - Use one text family per script when possible. For Chinese academic figures, prefer an installed Songti or another thesis-compatible serif; verify the actual rendered font.
 - Use centered text for compact boxes. Increase box height or width before shrinking text below readable thesis size.
+- Match the reference's rendered text scale and title-to-body hierarchy by text role. Compare glyph height and text-block occupancy at matched canvas scale instead of inferring point size from screenshot pixels.
 - Keep all colors grayscale: each RGB color must satisfy `r = g = b`.
 
 ## Layout
@@ -27,28 +28,26 @@ Use these defaults for thesis figures, research frameworks, technology roadmaps,
 ## Connectors
 
 - Use top-center and bottom-center magnets for vertical parent-child relationships.
-- Use `routing_mode: "auto"` for geometry-driven trees and `explicit` for authored shared branches.
 - Use `free_lines` for arrows between dashed section boundaries.
 - Disable crossing hops by default; unexplained semicircles fail visual verification.
 - Inspect endpoints and bends after application. A valid model does not prove a visually aligned result.
 
-## Braces and annotations
+## Side annotations
 
-- Build a tall side brace as one native `free_line` with eight ordered points, `line_type: "straight"`, blank arrowheads, and `corner_radius: 20`.
-- Keep the two long arms straight. Concentrate rounding at the two ends and around the center indentation by extending only the straight arm intervals when the brace height changes.
-- Use a thin monochrome stroke and keep the brace continuous at the final rendered height.
-- Point the brace's center tip outward, away from the grouped content. For a left-side brace, the center-tip `x` is smaller than the straight-arm `x`; for a right-side brace, the center-tip `x` is larger.
+- Identify the reference primitive before choosing an implementation: standalone label, curly grouping brace, square bracket, aggregation bus with a midpoint arrow, or plain connector.
+- Reproduce the reference primitive and orientation. When no reference exists, choose the primitive that most directly expresses the grouping or aggregation relation.
+- Use native `free_lines` for editable line-based side annotations. See [arrow-and-vector-diagnostics.md](arrow-and-vector-diagnostics.md) for conditional construction recipes.
 - Place phase labels as separate editable text nodes.
 - Use `vectors` for external SVG ornaments when a native line or shape cannot represent them, then verify SVG export contains paths and no bitmap fallback.
 
 ## Reference-image reproduction
 
-1. Inspect the complete reference and identify canvas ratio, group boundaries, title hierarchy, node rows, connector families, braces, labels, and typography.
-2. Measure normalized section heights, content bounds, four-side padding, row and column gaps, inter-section gaps, and node-area ratios using [reference-layout-calibration.md](reference-layout-calibration.md). Record the values before choosing final geometry.
-3. Reproduce the structural system with stable semantic IDs and original working assets.
+1. Inspect the complete reference and identify canvas ratio, group boundaries, title hierarchy, node rows, connector families, standalone labels, side-annotation primitives, and typography roles.
+2. Measure rendered text scale, normalized section heights, content bounds, four-side padding, row and column gaps, inter-section gaps, and node-area ratios using [reference-layout-calibration.md](reference-layout-calibration.md). Record the values before choosing final geometry.
+3. Reproduce the structural system in the semantic model with original working assets.
 4. Apply and export a full-size PNG or PDF.
-5. Complete a numeric calibration record at matched scale, then inspect close crops around dense branches, section transitions, and braces.
-6. Correct node geometry, magnets, line points, section padding, or brace direction according to the responsible layer.
+5. Complete typography and geometry calibration records at matched scale, then inspect close crops around dense branches, section transitions, text roles, and side annotations.
+6. Correct text size, node geometry, magnets, line points, section padding, or side-annotation representation according to the responsible layer.
 7. Repeat until the overall silhouette, hierarchy, local whitespace distribution, alignment, and visual rhythm are credible.
 
 Keep private or permission-limited source images, transcriptions, and reproduction outputs in temporary or user-approved locations outside the public repository.
