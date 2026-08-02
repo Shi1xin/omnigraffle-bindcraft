@@ -57,6 +57,10 @@ test("section transitions and native brace use publication-safe primitives", () 
   assert.equal(brace.corner_radius, 20);
   assert.equal(brace.points.length, 8);
   assert.deepEqual(brace.points[3], brace.points[4], "duplicated center vertex keeps the cusp localized");
+  assert.ok(
+    brace.points[3]!.x > brace.points[2]!.x,
+    "right-side brace center tip points outward",
+  );
   assert.equal(brace.head_type, "");
   assert.equal(brace.tail_type, "");
   assert.ok(isMonochrome(brace?.stroke_color));

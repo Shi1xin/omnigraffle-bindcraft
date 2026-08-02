@@ -162,9 +162,9 @@ human editing remains available
 - rectangular boxes and dashed section containers;
 - no shadows, gradients, icons, or decorative illustrations;
 - restrained line weights and readable thesis-scale typography;
-- one-piece native side braces built from rounded-corner polylines;
+- one-piece native side braces whose center tips point outward;
 - external SVG ornaments imported through `vectors` when needed;
-- reference-image comparison at full-diagram and close-detail scales.
+- reference-image comparison with numeric section-whitespace calibration at full-diagram and close-detail scales.
 
 Users can override these defaults when a figure requires a different visual system.
 

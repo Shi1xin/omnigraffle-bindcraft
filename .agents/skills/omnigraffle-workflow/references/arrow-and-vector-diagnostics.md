@@ -38,8 +38,8 @@ A half-circle on a line usually represents a crossing hop. Workflow edges and fr
 
 - Represent a tall grouping brace as one native `free_line` with eight ordered points, `line_type: "straight"`, blank arrowheads, and `corner_radius: 20`.
 - Extend the straight arm intervals to change height. Keep the end offsets and center indentation local so the long arms remain straight.
-- Orient the indentation toward the grouped content: a left-side brace opens right and a right-side brace opens left.
-- Inspect the live object and a publication-scale crop. Reject overlaps, doubled strokes, discontinuities, outward orientation, or a silhouette that no longer reads as a brace.
+- Point the center tip outward, away from the grouped content. For a left-side brace, `center_tip_x < arm_x`; for a right-side brace, `center_tip_x > arm_x`. Verify this invariant from the submitted points and the live snapshot instead of inferring direction from the words “left brace” or “right brace.”
+- Inspect the live object and a publication-scale crop. Reject inward-pointing tips, overlaps, doubled strokes, discontinuities, or a silhouette that no longer reads as a brace.
 
 ## External SVG assets
 

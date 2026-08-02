@@ -29,12 +29,17 @@ For each section, calculate:
 
 - top padding: first content top minus section top;
 - bottom padding: section bottom minus last content bottom;
+- left padding: leftmost content edge minus section left;
+- right padding: section right minus rightmost content edge;
 - row gap: next row top minus previous row bottom;
+- column gap: next column left minus previous column right;
 - vertical occupancy: content bounds height divided by section height;
 - horizontal occupancy: content bounds width divided by section width;
 - node-area ratio: total node rectangle area divided by section area.
 
 Also calculate every inter-section gap as a fraction of canvas height. A reproduction with the correct node count can still be too sparse when section padding or row gaps are inflated.
+
+Here, density means section-level geometry and whitespace.
 
 ## Build a dense first pass
 
@@ -50,7 +55,30 @@ Also calculate every inter-section gap as a fraction of canvas height. A reprodu
 
 Overlay or compare the reference and export at matched canvas scale. Check section boundaries before individual nodes.
 
-Use normalized measurements to distinguish material layout drift from minor rendering variation. Correct differences that visibly change the reference's section proportions, whitespace distribution, density, or alignment.
+### Required calibration record
+
+Create a compact comparison table before declaring the reproduction complete:
+
+| Region | Metric | Reference | First export | Final export | Action or reason |
+|---|---:|---:|---:|---:|---|
+| Overall figure | content-bounds area / canvas area (context only) | measured | measured | measured | correction or reason |
+| Each comparable section | vertical and horizontal occupancy | measured | measured | measured | correction or reason |
+| Each comparable section | node-area ratio | measured | measured | measured | correction or reason |
+| Each comparable section | top, bottom, left, and right padding | measured | measured | measured | correction or reason |
+| Each comparable row pair | row gap | measured | measured | measured | correction or reason |
+| Each comparable column pair | column gap | measured | measured | measured | correction or reason |
+
+Use normalized values and retain enough precision to reveal the direction of a difference. Include this table in the final response or save it as a reviewable artifact and link it. If image quality prevents reliable boundaries, report calibration as blocked; do not report the reproduction as verified.
+
+### Sparse-layout failure
+
+Evaluate every comparable section independently. A section requires correction when at least two local geometry indicators point toward excess whitespace—for example lower node-area ratio plus lower occupancy, or lower occupancy plus larger padding or peer gaps—and a matched-scale crop confirms the same local pattern. One affected section is sufficient; whole-figure averages cannot cancel a local failure.
+
+Recheck a single indicator before changing geometry. Text length, connector clearance, and raster boundary uncertainty can justify a measured difference; identify the affected section and record the reason in the calibration table. Matching section height, node count, hierarchy, or readable text does not clear a confirmed multi-indicator local pattern.
+
+The final export passes when no comparable section has a confirmed, unexplained excess-whitespace pattern and the matched-scale review preserves the reference's local whitespace distribution. Individual values do not need to equal the reference.
+
+Use the reference's own measurements as the target. Avoid universal pixel or percentage tolerances; raster resolution and line weight determine measurement uncertainty for each comparison.
 
 Correct the responsible geometry in this order:
 
@@ -60,4 +88,4 @@ Correct the responsible geometry in this order:
 4. node dimensions and peer gaps;
 5. connector points and annotations.
 
-Finish with a full-diagram review. The output should carry a similar amount of information per unit area and a similar whitespace pattern while remaining readable at thesis page size.
+Finish with a full-diagram review after every section-level record passes. The output should preserve the reference's local whitespace pattern and remain readable at thesis page size.

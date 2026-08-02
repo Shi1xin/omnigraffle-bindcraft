@@ -23,7 +23,7 @@ For thesis figures, research frameworks, technology roadmaps, or reference-image
 
 - Use a white background, black or neutral-gray strokes and text, rectangular boxes, restrained line weights, and no shadows.
 - Omit icons, decorative illustrations, gradients, and color palettes unless the user explicitly requests them.
-- Preserve the reference image's hierarchy, alignment, density, typography relationships, dashed containers, and connector geometry without copying a private reference into the repository.
+- Preserve the reference image's hierarchy, alignment, section-level whitespace distribution, typography relationships, dashed containers, and connector geometry without copying a private reference into the repository.
 - Keep reproduction artifacts outside the repository unless the user confirms they may be published.
 - Prefer a clean printable result that remains legible in grayscale and at thesis page size.
 
@@ -45,7 +45,7 @@ Read [references/workflow-model.md](references/workflow-model.md) before authori
 5. Inspect the resulting canvas by stable ID and compare geometry, line endpoints, magnets, and routing modes.
 6. Save, reopen, and export the document when the task changes a real `.graffle` artifact.
 7. Review both the full diagram and close crops at junctions, crossings, dense text, braces, and section boundaries.
-8. Compare against the reference at matched scale when a reference image exists. Measure normalized section heights, inner padding, row gaps, and content occupancy instead of relying on visual impression alone.
+8. When a reference image exists, complete the mandatory calibration record in [references/reference-layout-calibration.md](references/reference-layout-calibration.md) after the first export and after the final correction. Measure each comparable section's normalized height, four-side padding, row and column gaps, content occupancy, and node-area ratio. Include the compact record in the final response or link its saved artifact. Whole-figure averages, a visual claim, or matching node count cannot replace this section-level record.
 9. Patch the smallest semantic item responsible for each defect, reapply, and repeat verification until the requested result is reached.
 
 The standard editing loop is:
@@ -86,7 +86,7 @@ Use the smallest responsible change. Moving a target box is valid only when its 
 
 ## Verification gates
 
-The work remains incomplete until the model passes repository checks, applies to the real OmniGraffle document, survives save/reopen, and passes live inspection plus visual export review. When external vectors or a reference image are involved, also inspect SVG structure and compare normalized layout geometry.
+The work remains incomplete until the model passes repository checks, applies to the real OmniGraffle document, survives save/reopen, and passes live inspection plus visual export review. When external vectors are involved, also inspect SVG structure. When a reference image exists, the work remains incomplete until the final calibration record shows no unexplained sparse-layout failure.
 
 Read [references/verification.md](references/verification.md) before declaring a real diagram complete.
 

@@ -21,8 +21,8 @@ Use these defaults for thesis figures, research frameworks, technology roadmaps,
 - Keep major section transitions on one vertical axis unless the reference clearly uses another structure.
 - Separate dashed group backgrounds from title nodes so headings can be positioned precisely.
 - Reserve side margins for braces and phase labels before sizing the main content area.
-- Match the reference's information density and hierarchy while keeping text readable.
-- For reproduction, derive section heights, padding, and gaps from normalized reference measurements. Do not substitute generic spacious defaults for a dense source figure.
+- Match the reference's section-level whitespace distribution and hierarchy while keeping text readable.
+- For reproduction, derive section heights, four-side padding, and row and column gaps from normalized reference measurements. Whole-figure averages cannot substitute for checking each comparable section.
 
 ## Connectors
 
@@ -37,18 +37,18 @@ Use these defaults for thesis figures, research frameworks, technology roadmaps,
 - Build a tall side brace as one native `free_line` with eight ordered points, `line_type: "straight"`, blank arrowheads, and `corner_radius: 20`.
 - Keep the two long arms straight. Concentrate rounding at the two ends and around the center indentation by extending only the straight arm intervals when the brace height changes.
 - Use a thin monochrome stroke and keep the brace continuous at the final rendered height.
-- Orient every side brace inward: a brace on the left opens right toward the grouped content; a brace on the right opens left.
+- Point the brace's center tip outward, away from the grouped content. For a left-side brace, the center-tip `x` is smaller than the straight-arm `x`; for a right-side brace, the center-tip `x` is larger.
 - Place phase labels as separate editable text nodes.
 - Use `vectors` for external SVG ornaments when a native line or shape cannot represent them, then verify SVG export contains paths and no bitmap fallback.
 
 ## Reference-image reproduction
 
 1. Inspect the complete reference and identify canvas ratio, group boundaries, title hierarchy, node rows, connector families, braces, labels, and typography.
-2. Measure normalized section heights, content bounds, inner padding, row gaps, and inter-section gaps using [reference-layout-calibration.md](reference-layout-calibration.md).
+2. Measure normalized section heights, content bounds, four-side padding, row and column gaps, inter-section gaps, and node-area ratios using [reference-layout-calibration.md](reference-layout-calibration.md). Record the values before choosing final geometry.
 3. Reproduce the structural system with stable semantic IDs and original working assets.
 4. Apply and export a full-size PNG or PDF.
-5. Compare at matched scale, then inspect close crops around dense branches, section transitions, and braces.
+5. Complete a numeric calibration record at matched scale, then inspect close crops around dense branches, section transitions, and braces.
 6. Correct node geometry, magnets, line points, section padding, or brace direction according to the responsible layer.
-7. Repeat until the overall silhouette, hierarchy, whitespace distribution, alignment, density, and visual rhythm are credible.
+7. Repeat until the overall silhouette, hierarchy, local whitespace distribution, alignment, and visual rhythm are credible.
 
 Keep private or permission-limited source images, transcriptions, and reproduction outputs in temporary or user-approved locations outside the public repository.

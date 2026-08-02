@@ -46,7 +46,7 @@ Export at least one full-diagram PNG or PDF for visual review. Create close crop
 
 When a reference image exists, compare the export at a matched scale. Review overall silhouette and section proportions before close-detail inspection.
 
-Record the reference and export geometry in normalized canvas coordinates. Resolve material differences in section heights, outer bounds, inner padding, peer-row gaps, inter-section gaps, and occupancy before accepting the reproduction.
+Complete the required table in [reference-layout-calibration.md](reference-layout-calibration.md) with normalized reference and export geometry for every comparable section. Treat lower node-area ratio, lower content occupancy, larger four-side padding, and larger row or column gaps as independent indicators. Correct a section when at least two indicators agree and its matched-scale crop confirms excess whitespace. Whole-figure averages cannot clear a local section failure. Record a concrete reason when only one indicator differs or measurement is uncertain.
 
 Check:
 
@@ -55,11 +55,11 @@ Check:
 - shared branch levels and orthogonal bends;
 - absence of unexpected crossing hops;
 - native side braces represented by one continuous eight-point line with `corner_radius: 20`, blank arrowheads, straight arms, and no overlaps;
-- inward-facing side braces: left braces open right and right braces open left;
+- outward-pointing brace tips verified from coordinates: left-side `center_tip_x < arm_x`, right-side `center_tip_x > arm_x`;
 - text wrapping, clipping, and hierarchy;
 - dashed container continuity and layer order.
-- reference hierarchy, density, alignment, and visual rhythm.
-- reference section occupancy, padding, row gaps, and inter-section whitespace.
+- reference hierarchy, local whitespace distribution, alignment, and visual rhythm.
+- reference section occupancy, node-area ratio, four-side padding, row and column gaps, and inter-section whitespace, reported with numeric reference/export values.
 
 When external vectors are used, export SVG and inspect its structure. Required vector ornaments should produce paths. Unexpected `<image>` elements fail a vector-only requirement. For an open SVG source, inspect the live object as a Bezier `Line` and confirm the exported path has no close-path command or synthetic return segment.
 

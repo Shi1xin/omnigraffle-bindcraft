@@ -28,7 +28,7 @@ Build and repair publication-ready academic diagrams through the omnigraffle-bin
 3. Use `upsert` for mixed agent-human editing. Use `replace_owned` only with complete ownership coverage.
 4. Apply the model and call `inspect_workflow` on the same canvas.
 5. Save, reopen, and export the real `.graffle` document.
-6. Review the full diagram and close crops. When a reference exists, compare hierarchy, density, alignment, section proportions, and visual rhythm at matched scale.
+6. Review the full diagram and close crops. When a reference exists, record normalized reference/export values for every comparable section's content occupancy, node-area ratio, four-side padding, and row and column gaps. Correct any section when at least two local indicators agree and its matched-scale crop confirms excess whitespace. Whole-figure averages, matching node count, or matching section height cannot clear that local failure.
 7. Patch the smallest responsible semantic item, reapply, and repeat verification.
 
 ## Arrow diagnosis
@@ -42,7 +42,7 @@ Build and repair publication-ready academic diagrams through the omnigraffle-bin
 
 ## Braces, vectors, and human edits
 
-- Build tall side braces as one native eight-point `free_line` with `line_type: "straight"`, blank arrowheads, and `corner_radius: 20`; orient the indentation toward the grouped content.
+- Build tall side braces as one native eight-point `free_line` with `line_type: "straight"`, blank arrowheads, and `corner_radius: 20`. Point the center tip outward: on the left use `center_tip_x < arm_x`; on the right use `center_tip_x > arm_x`.
 - Import external ornaments through `vectors` when native lines and shapes cannot represent them; keep vector requirements out of `images`.
 - Preserve unrelated and manually created graphics with `upsert`.
 - Submit the smallest workflow subset for targeted updates and omit unchanged `preserve_manual` edges.
@@ -56,4 +56,4 @@ Build and repair publication-ready academic diagrams through the omnigraffle-bin
 - Save/reopen preserves the result.
 - PNG or PDF review shows clean alignment, readable text, continuous braces, and correct layering.
 - SVG vector requirements produce paths without unexpected `<image>` elements.
-- Reference reproduction reaches a credible structural and visual match.
+- Reference reproduction includes a numeric first/final section-level whitespace calibration record and has no confirmed unexplained sparse section.
