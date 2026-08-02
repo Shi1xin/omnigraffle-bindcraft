@@ -106,6 +106,7 @@ export const WorkflowFreeLineSchema = z.object({
   line_type: z.enum(["straight", "curved", "orthogonal", "bezier"]).optional(),
   stroke_color: WorkflowColorSchema.nullable().optional(),
   stroke_thickness: z.number().positive().optional(),
+  corner_radius: z.number().min(0).optional(),
   dashed: z.boolean().optional(),
 });
 

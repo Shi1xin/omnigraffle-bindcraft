@@ -22,7 +22,7 @@ Choose `replace_owned` only when the model has complete ownership coverage.
 | Dashed section or background region | `groups` | Keep its heading in a separate node when exact title placement matters. |
 | Titled or text-bearing box | `nodes` | Geometry is explicit in canvas coordinates. |
 | Relationship attached to two nodes | `edges` | References `source_id` and `target_id`. |
-| Boundary transition or unattached annotation | `free_lines` | Uses exact canvas points. |
+| Boundary transition, native side brace, or unattached annotation | `free_lines` | Uses exact canvas points; straight polylines may set `corner_radius`. |
 | Raster art | `images` | Produces a bitmap-backed object. |
 | SVG path art | `vectors` | Produces editable native Bezier shapes. |
 

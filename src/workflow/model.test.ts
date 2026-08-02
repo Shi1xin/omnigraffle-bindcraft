@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import test from "node:test";
-import { WorkflowEdgeSchema } from "./model.js";
+import { WorkflowEdgeSchema, WorkflowModelSchema } from "./model.js";
 
 const baseEdge = {
   id: "edge-a-b",
@@ -59,4 +59,20 @@ test("legacy edges remain valid", () => {
 
   assert.equal(edge.routing_mode, undefined);
   assert.equal(edge.points, undefined);
+});
+
+test("free lines accept native rounded-corner geometry", () => {
+  const model = WorkflowModelSchema.parse({
+    version: 1,
+    free_lines: [
+      {
+        id: "brace",
+        points: [{ x: 20, y: 20 }, { x: 30, y: 20 }, { x: 30, y: 120 }],
+        line_type: "straight",
+        corner_radius: 20,
+      },
+    ],
+  });
+
+  assert.equal(model.free_lines[0]?.corner_radius, 20);
 });

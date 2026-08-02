@@ -1,6 +1,6 @@
 ---
 name: omnigraffle-workflow
-description: Create, reproduce, inspect, and precisely refine editable monochrome academic diagrams in OmniGraffle. Use for thesis figures, research frameworks, technology roadmaps, arrow repair, SVG vector assets, agent-human editing, and verified exports.
+description: Create and refine editable monochrome academic diagrams in OmniGraffle. Use for thesis figures, research frameworks, technology roadmaps, reference reproduction, arrow repair, and verified exports.
 ---
 
 # OmniGraffle Academic Workflow
@@ -23,12 +23,12 @@ Build and repair publication-ready academic diagrams through the omnigraffle-bin
    - containers in `groups`;
    - text boxes in `nodes`;
    - attached relationships in `edges`;
-   - section transitions in `free_lines`;
+   - section transitions and native side braces in `free_lines`;
    - SVG path assets in `vectors`.
 3. Use `upsert` for mixed agent-human editing. Use `replace_owned` only with complete ownership coverage.
 4. Apply the model and call `inspect_workflow` on the same canvas.
 5. Save, reopen, and export the real `.graffle` document.
-6. Review the full diagram and close crops. When a reference exists, compare hierarchy, density, alignment, section proportions, and visual rhythm at matched scale.
+6. Review the full diagram and close crops. When a reference exists, record normalized reference/export values for every comparable section's content occupancy, node-area ratio, four-side padding, and row and column gaps. Correct any section when at least two local indicators agree and its matched-scale crop confirms excess whitespace. Whole-figure averages, matching node count, or matching section height cannot clear that local failure.
 7. Patch the smallest responsible semantic item, reapply, and repeat verification.
 
 ## Arrow diagnosis
@@ -40,9 +40,10 @@ Build and repair publication-ready academic diagrams through the omnigraffle-bin
 - Use `routing_mode: "auto"` for geometry-driven trees, `explicit` for exact shared branches, and `preserve_manual` for editor-owned paths.
 - Use `HopType.None` unless bridge notation is explicitly requested.
 
-## Vectors and human edits
+## Braces, vectors, and human edits
 
-- Import tall side braces from an attributed external SVG through `vectors`; never rasterize a vector requirement or draw the brace path by hand.
+- Build tall side braces as one native eight-point `free_line` with `line_type: "straight"`, blank arrowheads, and `corner_radius: 20`. Point the center tip outward: on the left use `center_tip_x < arm_x`; on the right use `center_tip_x > arm_x`.
+- Import external ornaments through `vectors` when native lines and shapes cannot represent them; keep vector requirements out of `images`.
 - Preserve unrelated and manually created graphics with `upsert`.
 - Submit the smallest workflow subset for targeted updates and omit unchanged `preserve_manual` edges.
 - Read intentional human edits back with `inspect_workflow` before making them durable in the model.
@@ -55,4 +56,4 @@ Build and repair publication-ready academic diagrams through the omnigraffle-bin
 - Save/reopen preserves the result.
 - PNG or PDF review shows clean alignment, readable text, continuous braces, and correct layering.
 - SVG vector requirements produce paths without unexpected `<image>` elements.
-- Reference reproduction reaches a credible structural and visual match.
+- Reference reproduction includes a numeric first/final section-level whitespace calibration record and has no confirmed unexplained sparse section.

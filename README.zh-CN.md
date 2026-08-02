@@ -20,7 +20,7 @@
 - 将稳定语义 ID 写入 OmniGraffle `userData`；
 - 明确控制箭头磁点和路由模式；
 - 使用最小语义更新保留人工调整；
-- 通过 SVG 矢量资产实现括号等可复用图形；
+- 使用原生圆角折线实现侧边括号，并支持可编辑 SVG 装饰图形；
 - 完成应用、检查、保存重开和 PNG/PDF/SVG 验证；
 - Agent 持续修复视觉缺陷，交付完整结果。
 
@@ -106,7 +106,7 @@ $omnigraffle-workflow
 将可编辑文件保存到 /path/to/output.graffle。
 ```
 
-Skill 负责语义 workflow JSON、稳定 ID、单色样式、磁点、箭头路由、矢量资产、画布检查、持久化检查和导出验证。用户无需在每次提示中重复这些技术要求。
+Skill 负责语义 workflow JSON、稳定 ID、单色样式、磁点、箭头路由、原生注释、矢量资产、画布检查、持久化检查和导出验证。用户无需在每次提示中重复这些技术要求。
 
 已经运行的 session 尚未加载 MCP 工具时，可以通过 `node dist/workflow/cli.js --help` 使用同一套本地操作。
 
@@ -119,7 +119,7 @@ Skill 负责语义 workflow JSON、稳定 ID、单色样式、磁点、箭头路
 | `groups` | 虚线区块和背景区域 |
 | `nodes` | 标题、标签和内容框 |
 | `edges` | 连接源节点与目标节点的关系 |
-| `free_lines` | 区块间箭头和未附着注释 |
+| `free_lines` | 区块间箭头、原生圆角侧边括号和未附着注释 |
 | `vectors` | 作为原生 Bezier 图形导入的 SVG 路径资产 |
 | `images` | 明确允许使用位图时的栅格资产 |
 
@@ -162,14 +162,15 @@ apply_workflow(mode: upsert)
 - 矩形内容框和虚线区块；
 - 默认不使用阴影、渐变、图标和装饰插画；
 - 线宽克制，文字在论文页面尺寸下保持清晰；
-- 侧边括号通过 `vectors` 导入 SVG，保持矢量可编辑；
-- 同时进行全图和细节尺度的参考图对比。
+- 侧边括号使用单个原生圆角折线对象，中心尖点朝外；
+- 需要时通过 `vectors` 导入外部 SVG 装饰图形；
+- 同时进行全图和细节尺度的参考图对比，并记录各区块的几何留白数值。
 
 用户可以针对具体图件覆盖这些默认值。
 
 ## 示例模型
 
-[`examples/academic_workflow_zh.json`](examples/academic_workflow_zh.json) 是原创的通用中文学术路线图，展示单色样式、稳定 ID、上下磁点、自动层级路由、居中的区块间箭头和可编辑 SVG 括号。
+[`examples/academic_workflow_zh.json`](examples/academic_workflow_zh.json) 是原创的通用中文学术路线图，展示单色样式、稳定 ID、上下磁点、自动层级路由、居中的区块间箭头和可编辑原生侧边括号。
 
 ## 工具
 

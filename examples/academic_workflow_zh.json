@@ -242,9 +242,7 @@
   "free_lines": [
     { "id": "transition-introduction-theory", "points": [{ "x": 500, "y": 270 }, { "x": 500, "y": 330 }], "head_type": "FilledArrow", "line_type": "straight", "stroke_color": { "r": 0.12, "g": 0.12, "b": 0.12, "a": 1 }, "stroke_thickness": 1.2 },
     { "id": "transition-theory-empirical", "points": [{ "x": 500, "y": 560 }, { "x": 500, "y": 620 }], "head_type": "FilledArrow", "line_type": "straight", "stroke_color": { "r": 0.12, "g": 0.12, "b": 0.12, "a": 1 }, "stroke_thickness": 1.2 },
-    { "id": "transition-empirical-conclusion", "points": [{ "x": 500, "y": 920 }, { "x": 500, "y": 980 }], "head_type": "FilledArrow", "line_type": "straight", "stroke_color": { "r": 0.12, "g": 0.12, "b": 0.12, "a": 1 }, "stroke_thickness": 1.2 }
-  ],
-  "vectors": [
-    { "id": "brace-analysis", "asset_path": "assets/curly-brace-right.svg", "x": 900, "y": 330, "width": 24, "height": 590, "fill_color": { "r": 0.12, "g": 0.12, "b": 0.12, "a": 1 }, "stroke_color": null, "stroke_thickness": 0, "name": "analysis-brace" }
+    { "id": "transition-empirical-conclusion", "points": [{ "x": 500, "y": 920 }, { "x": 500, "y": 980 }], "head_type": "FilledArrow", "line_type": "straight", "stroke_color": { "r": 0.12, "g": 0.12, "b": 0.12, "a": 1 }, "stroke_thickness": 1.2 },
+    { "id": "brace-analysis", "points": [{ "x": 930, "y": 330 }, { "x": 920, "y": 330 }, { "x": 920, "y": 605 }, { "x": 940, "y": 625 }, { "x": 940, "y": 625 }, { "x": 920, "y": 645 }, { "x": 920, "y": 920 }, { "x": 930, "y": 920 }], "head_type": "", "tail_type": "", "line_type": "straight", "stroke_color": { "r": 0.12, "g": 0.12, "b": 0.12, "a": 1 }, "stroke_thickness": 1.1, "corner_radius": 20 }
   ]
 }

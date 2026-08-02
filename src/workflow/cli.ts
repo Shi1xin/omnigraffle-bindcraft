@@ -63,15 +63,19 @@ async function selectDocument(args: string[]): Promise<void> {
     return;
   }
   const absolutePath = resolve(requestedPath);
+  const expectedName = basename(absolutePath);
   const selectedName = await execAppleScript(`
 tell application "OmniGraffle"
   activate
-  open POSIX file "${appleScriptString(absolutePath)}"
+  if exists document "${appleScriptString(expectedName)}" then
+    activate document "${appleScriptString(expectedName)}"
+  else
+    open POSIX file "${appleScriptString(absolutePath)}"
+  end if
   delay 0.5
   return name of document 1
 end tell
 `);
-  const expectedName = basename(absolutePath);
   if (selectedName !== expectedName) {
     throw new Error(`Failed to select OmniGraffle document ${expectedName}; front document is ${selectedName}`);
   }

@@ -12,6 +12,7 @@ export interface SvgSegment {
 
 export interface SvgVectorPath {
   segments: SvgSegment[];
+  closed: boolean;
 }
 
 export interface SvgVectorAsset {
@@ -126,7 +127,7 @@ function isCommand(token: string | number | undefined): token is string {
 function parsePath(pathData: string): SvgVectorPath[] {
   const tokens = tokenizePath(pathData);
   const paths: SvgVectorPath[] = [];
-  let path: SvgVectorPath = { segments: [] };
+  let path: SvgVectorPath = { segments: [], closed: false };
   let index = 0;
   let command = "";
   let current = point(0, 0);
@@ -137,7 +138,7 @@ function parsePath(pathData: string): SvgVectorPath[] {
 
   const finishPath = () => {
     if (path.segments.length > 0) paths.push(path);
-    path = { segments: [] };
+    path = { segments: [], closed: false };
   };
 
   const readNumber = (): number => {
@@ -174,6 +175,7 @@ function parsePath(pathData: string): SvgVectorPath[] {
     const operation = command.toUpperCase();
 
     if (operation === "Z") {
+      path.closed = true;
       if (distance(current, subpathStart) > 1e-9) {
         addSegment(subpathStart, current, subpathStart);
       }
@@ -290,7 +292,7 @@ function parsePath(pathData: string): SvgVectorPath[] {
 }
 
 function attribute(tag: string, name: string): string | undefined {
-  const match = tag.match(new RegExp(`${name}\\s*=\\s*["']([^"']*)["']`, "i"));
+  const match = tag.match(new RegExp(`(?:^|\\s)${name}\\s*=\\s*["']([^"']*)["']`, "i"));
   return match?.[1];
 }
 
@@ -308,6 +310,7 @@ function parseViewBox(svg: string): SvgVectorAsset["view_box"] {
 
 function transformPath(path: SvgVectorPath, matrix: Matrix): SvgVectorPath {
   return {
+    closed: path.closed,
     segments: path.segments.map((segment) => ({
       start: matrixPoint(matrix, segment.start),
       control1: matrixPoint(matrix, segment.control1),

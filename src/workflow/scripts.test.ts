@@ -39,6 +39,26 @@ test("vector cache signature includes rendered style", () => {
   assert.match(script, /fill_color: item\.fill_color/);
   assert.match(script, /stroke_color: item\.stroke_color/);
   assert.match(script, /stroke_thickness: item\.stroke_thickness/);
+  assert.match(script, /renderer_version: 3/);
+});
+
+test("apply script preserves open SVG paths as native Bezier lines", () => {
+  const script = buildWorkflowApplyScript(model, "upsert");
+
+  assert.match(script, /if \(!path\.closed\)/);
+  assert.match(script, /var line = cnvs\.newLine\(\)/);
+  assert.match(script, /line\.lineType = LineType\.Bezier/);
+  assert.match(script, /line\.bezierPoints = bezierPoints/);
+  assert.match(script, /line\.strokeJoin = LineJoin\.Miter/);
+  assert.match(script, /line\.strokeCap = LineCap\.Butt/);
+});
+
+test("free lines apply and report native corner radius", () => {
+  const script = buildWorkflowApplyScript(model, "upsert");
+  const snapshot = buildWorkflowSnapshotScript();
+
+  assert.match(script, /line\.cornerRadius = item\.corner_radius/);
+  assert.match(snapshot, /info\.corner_radius = graphic\.cornerRadius/);
 });
 
 test("snapshot script reports route and endpoint details", () => {
