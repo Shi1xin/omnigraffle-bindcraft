@@ -16,6 +16,7 @@ Use inspected node bounds and line points to identify the responsible model item
 | Both boxes are correctly placed; endpoint lands off-center or on the wrong side | Correct `source_magnet` or `target_magnet`. |
 | Endpoints are correct; bend or shared branch is malformed | Correct routing mode or explicit `points`. |
 | Arrow crosses section boundaries without node attachment semantics | Use `free_lines`. |
+| One endpoint must follow a node while the other terminates on an exact bus or boundary | Use an anchored `free_line` with the corresponding endpoint ID and magnet. |
 | Semicircular bridge appears at a crossing | Ensure the generated line uses `HopType.None`, reapply, and inspect the crossing. |
 
 Moving a correctly positioned target can align one endpoint while breaking the grid and sibling spacing. Adjust the path anchor when path geometry is responsible.
@@ -26,6 +27,7 @@ Moving a correctly positioned target can align one endpoint while breaking the g
 - Select route ownership from the canonical routing table in [workflow-model.md](workflow-model.md).
 - Vertically stacked one-to-one nodes should share a center axis when the visual design calls for a straight connector.
 - Sibling edges from one parent should share a branch level when the siblings share a row.
+- Attach a bus stem to its node-side magnet when later node movement should carry the endpoint; keep the bus-side point explicit.
 - Inspect after every repair; a logically valid orthogonal path can still overlap a border, title, or adjacent node.
 
 ## Line hops

@@ -98,17 +98,48 @@ export const WorkflowEdgeSchema = z
     }
   });
 
-export const WorkflowFreeLineSchema = z.object({
-  id: z.string().min(1),
-  points: z.array(WorkflowPointSchema).min(2),
-  head_type: z.string().optional(),
-  tail_type: z.string().optional(),
-  line_type: z.enum(["straight", "curved", "orthogonal", "bezier"]).optional(),
-  stroke_color: WorkflowColorSchema.nullable().optional(),
-  stroke_thickness: z.number().positive().optional(),
-  corner_radius: z.number().min(0).optional(),
-  dashed: z.boolean().optional(),
-});
+export const WorkflowFreeLineSchema = z
+  .object({
+    id: z.string().min(1),
+    points: z.array(WorkflowPointSchema).min(2),
+    source_id: z.string().min(1).optional(),
+    target_id: z.string().min(1).optional(),
+    source_magnet: z
+      .number()
+      .int()
+      .min(0)
+      .optional()
+      .describe("1-based magnet index when the free-line tail is anchored to source_id"),
+    target_magnet: z
+      .number()
+      .int()
+      .min(0)
+      .optional()
+      .describe("1-based magnet index when the free-line head is anchored to target_id"),
+    head_type: z.string().optional(),
+    tail_type: z.string().optional(),
+    line_type: z.enum(["straight", "curved", "orthogonal", "bezier"]).optional(),
+    stroke_color: WorkflowColorSchema.nullable().optional(),
+    stroke_thickness: z.number().positive().optional(),
+    corner_radius: z.number().min(0).optional(),
+    dashed: z.boolean().optional(),
+  })
+  .superRefine((line, context) => {
+    if (line.source_magnet !== undefined && line.source_id === undefined) {
+      context.addIssue({
+        code: z.ZodIssueCode.custom,
+        path: ["source_magnet"],
+        message: "source_magnet requires source_id",
+      });
+    }
+    if (line.target_magnet !== undefined && line.target_id === undefined) {
+      context.addIssue({
+        code: z.ZodIssueCode.custom,
+        path: ["target_magnet"],
+        message: "target_magnet requires target_id",
+      });
+    }
+  });
 
 export const WorkflowImageSchema = z.object({
   id: z.string().min(1),
