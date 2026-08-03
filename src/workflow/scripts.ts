@@ -403,8 +403,27 @@ function applyEdge(edge) {
 }
 
 function applyFreeLine(item) {
+  var source = item.source_id ? (itemByStableId[item.source_id] || existing[item.source_id]) : null;
+  var target = item.target_id ? (itemByStableId[item.target_id] || existing[item.target_id]) : null;
+  if (item.source_id && !source) {
+    errors.push({ id: item.id, error: "source_not_found", source_id: item.source_id });
+    return;
+  }
+  if (item.target_id && !target) {
+    errors.push({ id: item.id, error: "target_not_found", target_id: item.target_id });
+    return;
+  }
+  function magnetCount(graphic) {
+    try { return graphic.magnets.length; } catch (e) { return 0; }
+  }
+  function validateMagnet(graphic, value, endpoint) {
+    if (!graphic || value === undefined || value <= magnetCount(graphic)) return true;
+    errors.push({ id: item.id, error: "magnet_not_found", endpoint: endpoint, magnet: value, available: magnetCount(graphic) });
+    return false;
+  }
+  if (!validateMagnet(source, item.source_magnet, "source") || !validateMagnet(target, item.target_magnet, "target")) return;
   var line = existing[item.id];
-  if (line && (!(line instanceof Line) || line.tail || line.head)) {
+  if (line && (!(line instanceof Line) || line.tail !== source || line.head !== target)) {
     line.remove();
     line = null;
   }
@@ -413,6 +432,14 @@ function applyFreeLine(item) {
     created.push(item.id);
   } else {
     updated.push(item.id);
+  }
+  if (source) {
+    line.tail = source;
+    line.tailMagnet = item.source_magnet === undefined ? 0 : item.source_magnet;
+  }
+  if (target) {
+    line.head = target;
+    line.headMagnet = item.target_magnet === undefined ? 0 : item.target_magnet;
   }
   line.points = item.points.map(function(point) { return new Point(point.x, point.y); });
   line.headType = item.head_type === undefined ? "FilledArrow" : item.head_type;

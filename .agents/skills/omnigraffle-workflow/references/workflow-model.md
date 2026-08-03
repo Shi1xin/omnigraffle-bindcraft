@@ -22,7 +22,7 @@ Choose `replace_owned` only when the model has complete ownership coverage.
 | Dashed section or background region | `groups` | Keep its heading in a separate node when exact title placement matters. |
 | Titled or text-bearing box | `nodes` | Geometry is explicit in canvas coordinates. |
 | Relationship attached to two nodes | `edges` | References `source_id` and `target_id`. |
-| Boundary transition, bracket, brace, aggregation line, or unattached annotation | `free_lines` | Uses exact canvas points; straight polylines may set `corner_radius`. |
+| Boundary transition, bracket, brace, aggregation line, or partly attached annotation | `free_lines` | Uses exact canvas points; either endpoint may optionally anchor to a shape with `source_id` / `target_id` and magnets. Straight polylines may set `corner_radius`. |
 | Raster art | `images` | Produces a bitmap-backed object. |
 | SVG path art | `vectors` | Produces editable native Bezier shapes. |
 
@@ -42,6 +42,25 @@ Magnets use normalized coordinates relative to the shape center:
 This declares a top-center magnet followed by a bottom-center magnet. Edge magnet fields use 1-based indices. `0` delegates endpoint selection to OmniGraffle.
 
 For a top-to-bottom hierarchy, place source and target boxes on the intended grid, then normally use the source bottom magnet and target top magnet.
+
+An anchored `free_line` supports relationships in which one endpoint belongs to a node while the other endpoint terminates at an exact bus or boundary point. Use the same 1-based magnet indices as edges:
+
+```json
+{
+  "id": "node-to-convergence-bus",
+  "source_id": "result-node",
+  "source_magnet": 2,
+  "points": [
+    { "x": 285, "y": 1387 },
+    { "x": 285, "y": 1405 }
+  ],
+  "head_type": "",
+  "tail_type": "",
+  "line_type": "straight"
+}
+```
+
+`source_magnet` requires `source_id`; `target_magnet` requires `target_id`. Omit an attachment ID when that endpoint must remain at its exact canvas point.
 
 ## Routing modes
 
@@ -101,6 +120,7 @@ Decide which representation owns each change:
 - Auto-routed edge adjusted only because nodes moved: keep `auto` and update nodes.
 - Human-authored edge path should persist independently: switch or retain `preserve_manual`.
 - Exact publication path belongs in source control: use `explicit` and copy verified points into JSON.
+- Human-snapped free-line endpoint belongs to a node: copy the inspected stable ID and magnet into `source_id` / `target_id` plus `source_magnet` / `target_magnet`, while retaining the verified polyline points.
 
 For a text-only update on an existing node, an `upsert` model can contain only that one node, including all node fields required by the schema and the intended new text. Omit unchanged `preserve_manual` edges so their current canvas points remain untouched. Use the inspected snapshot for comparison and diagnosis; copying snapshot points into every update increases the overwrite surface.
 

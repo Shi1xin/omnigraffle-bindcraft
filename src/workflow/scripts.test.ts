@@ -20,6 +20,15 @@ const model = WorkflowModelSchema.parse({
       target_magnet: 1,
     },
   ],
+  free_lines: [
+    {
+      id: "node-to-bus",
+      source_id: "node-a",
+      source_magnet: 1,
+      points: [{ x: 70, y: 70 }, { x: 70, y: 120 }],
+      line_type: "straight",
+    },
+  ],
 });
 
 test("apply script writes magnets and recalculates auto routes", () => {
@@ -59,6 +68,16 @@ test("free lines apply and report native corner radius", () => {
 
   assert.match(script, /line\.cornerRadius = item\.corner_radius/);
   assert.match(snapshot, /info\.corner_radius = graphic\.cornerRadius/);
+});
+
+test("free lines can anchor either endpoint to a shape magnet", () => {
+  const script = buildWorkflowApplyScript(model, "upsert");
+
+  assert.match(script, /var source = item\.source_id/);
+  assert.match(script, /line\.tail = source/);
+  assert.match(script, /line\.tailMagnet = item\.source_magnet/);
+  assert.match(script, /line\.head = target/);
+  assert.match(script, /line\.headMagnet = item\.target_magnet/);
 });
 
 test("snapshot script reports route and endpoint details", () => {

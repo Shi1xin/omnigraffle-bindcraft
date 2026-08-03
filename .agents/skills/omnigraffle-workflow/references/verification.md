@@ -28,9 +28,10 @@ Omni Automation JavaScript can report `document` as undefined when OmniGraffle o
 3. Check counts and stable IDs.
 4. Check changed node bounds.
 5. Check edge `source_magnet`, `target_magnet`, `routing_mode`, `points`, and `bezier_points`.
-6. Confirm free lines, vectors, and background groups remain on intended layers.
-7. Confirm section groups have transparent fill and do not cover their child nodes after a second apply or a save/reopen cycle.
-8. Confirm every group and node reports no shadow; SVG export must contain no generated shadow copies for a shadow-free academic figure.
+6. Check anchored free lines for the expected `source_stable_id` / `target_stable_id`, magnet indices, and retained bus-side points.
+7. Confirm free lines, vectors, and background groups remain on intended layers.
+8. Confirm section groups have transparent fill and do not cover their child nodes after a second apply or a save/reopen cycle.
+9. Confirm every group and node reports no shadow; SVG export must contain no generated shadow copies for a shadow-free academic figure.
 
 Inspect the data after the application has rendered it. The submitted JSON alone does not prove the resulting path or attachment.
 

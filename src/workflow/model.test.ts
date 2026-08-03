@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import test from "node:test";
-import { WorkflowEdgeSchema, WorkflowModelSchema } from "./model.js";
+import { WorkflowEdgeSchema, WorkflowFreeLineSchema, WorkflowModelSchema } from "./model.js";
 
 const baseEdge = {
   id: "edge-a-b",
@@ -75,4 +75,31 @@ test("free lines accept native rounded-corner geometry", () => {
   });
 
   assert.equal(model.free_lines[0]?.corner_radius, 20);
+});
+
+test("free lines accept one-ended shape anchoring", () => {
+  const line = WorkflowFreeLineSchema.parse({
+    id: "node-to-bus",
+    source_id: "node-a",
+    source_magnet: 2,
+    points: [{ x: 70, y: 70 }, { x: 70, y: 120 }],
+    line_type: "straight",
+  });
+
+  assert.equal(line.source_id, "node-a");
+  assert.equal(line.source_magnet, 2);
+  assert.equal(line.target_id, undefined);
+});
+
+test("free-line magnets require an anchored endpoint", () => {
+  const result = WorkflowFreeLineSchema.safeParse({
+    id: "unanchored-line",
+    source_magnet: 2,
+    points: [{ x: 70, y: 70 }, { x: 70, y: 120 }],
+  });
+
+  assert.equal(result.success, false);
+  if (!result.success) {
+    assert.equal(result.error.issues[0]?.path.join("."), "source_magnet");
+  }
 });
