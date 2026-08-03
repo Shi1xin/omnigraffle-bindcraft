@@ -47,7 +47,8 @@ bash scripts/install.sh
 
 - 为检测到的 Agent 配置 `omnigraffle` MCP Server；
 - 将仓库 Skill 链接到 Codex 的 `$HOME/.agents/skills`；
-- 为检测到的 Claude Code 或 WorkBuddy 安装独立工作流 Skill。
+- 为检测到的 Claude Code 或 WorkBuddy 安装完整的 canonical 工作流 Skill 目录；
+- 运行安装后自检，覆盖 MCP 启动与版本、Skill 元数据、五个 reference 和 CLI 帮助。
 
 安装完成后重启 Agent。
 
@@ -69,15 +70,20 @@ ln -s "$(pwd)/.agents/skills/omnigraffle-workflow" \
 
 ### 手动配置 Claude Code
 
-构建项目，将 `dist/index.js` 配置为名为 `omnigraffle` 的 stdio MCP Server，然后复制独立 Skill：
+构建项目，将 `dist/index.js` 配置为名为 `omnigraffle` 的 stdio MCP Server，然后复制 canonical Skill 目录：
 
 ```bash
 npm install
 npm run build
-mkdir -p "$HOME/.claude/skills"
-cp .claude/skills/sci-diagram.md \
-  "$HOME/.claude/skills/omnigraffle-workflow.md"
+mkdir -p "$HOME/.claude/skills/omnigraffle-workflow"
+cp -R .agents/skills/omnigraffle-workflow/. \
+  "$HOME/.claude/skills/omnigraffle-workflow/"
+npm run self-check -- \
+  --skill-dir "$HOME/.claude/skills/omnigraffle-workflow"
 ```
+
+WorkBuddy 使用同一 canonical 目录，将其复制到
+`$HOME/.workbuddy/skills/omnigraffle-workflow`，并将该路径传给自检命令。
 
 使用 JSON 配置的 MCP 客户端可以参考：
 
