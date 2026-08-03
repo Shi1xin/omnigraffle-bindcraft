@@ -62,6 +62,12 @@ An anchored `free_line` supports relationships in which one endpoint belongs to 
 
 `source_magnet` requires `source_id`; `target_magnet` requires `target_id`. Omit an attachment ID when that endpoint must remain at its exact canvas point.
 
+## Attachment validation
+
+Schema validation rejects an orphaned `source_magnet` or `target_magnet`. Live application resolves attachment IDs against the current canvas and validates each requested magnet against the resolved shape. A missing shape produces `source_not_found` or `target_not_found`; an unavailable index produces `magnet_not_found` with the requested and available counts.
+
+Treat any entry in the `errors` array returned by `apply_workflow` as a failed application, including when the command itself exits successfully. Correct the semantic ID or magnet index, then reapply and inspect the retained line before saving the document.
+
 ## Routing modes
 
 | Mode | Model contract | Use when |

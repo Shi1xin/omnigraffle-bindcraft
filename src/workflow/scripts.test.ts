@@ -74,10 +74,23 @@ test("free lines can anchor either endpoint to a shape magnet", () => {
   const script = buildWorkflowApplyScript(model, "upsert");
 
   assert.match(script, /var source = item\.source_id/);
+  assert.match(script, /var target = item\.target_id/);
+  assert.match(script, /error: "source_not_found"/);
+  assert.match(script, /error: "target_not_found"/);
+  assert.match(script, /error: "magnet_not_found"/);
   assert.match(script, /line\.tail = source/);
   assert.match(script, /line\.tailMagnet = item\.source_magnet/);
   assert.match(script, /line\.head = target/);
   assert.match(script, /line\.headMagnet = item\.target_magnet/);
+  assert.match(script, /line\.points = item\.points\.map/);
+});
+
+test("free-line updates preserve attachments unless the model changes an endpoint", () => {
+  const script = buildWorkflowApplyScript(model, "upsert");
+
+  assert.match(script, /line\.tail !== source \|\| line\.head !== target/);
+  assert.match(script, /line\.remove\(\);/);
+  assert.match(script, /existing\[item\.id\] = line/);
 });
 
 test("snapshot script reports route and endpoint details", () => {
