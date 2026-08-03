@@ -1,5 +1,11 @@
 # Changelog
 
+## Unreleased
+
+- Install the complete canonical workflow Skill for Claude Code and WorkBuddy so all linked references remain available.
+- Add a post-install self-check for MCP startup and package version, Skill metadata, five references, and CLI help.
+- Derive MCP server identity and version from `package.json`.
+
 ## 0.2.0
 
 - Add stable-ID semantic workflow models with apply and inspect operations.

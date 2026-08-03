@@ -47,7 +47,8 @@ The installer always installs dependencies and rebuilds the current source. It t
 
 - configures the `omnigraffle` MCP server for detected runtimes;
 - links the repository skill into `$HOME/.agents/skills` for Codex;
-- installs the standalone workflow skill for detected Claude Code or WorkBuddy setups.
+- installs the complete canonical workflow skill directory for detected Claude Code or WorkBuddy setups;
+- runs a post-install self-check covering MCP startup and version, Skill metadata, all five references, and CLI help.
 
 Restart the agent after installation.
 
@@ -69,15 +70,20 @@ Codex also discovers the repository skill automatically when a session starts an
 
 ### Manual Claude Code setup
 
-Build the project, add `dist/index.js` as a stdio MCP server named `omnigraffle`, and copy the standalone skill:
+Build the project, add `dist/index.js` as a stdio MCP server named `omnigraffle`, and copy the canonical skill directory:
 
 ```bash
 npm install
 npm run build
-mkdir -p "$HOME/.claude/skills"
-cp .claude/skills/sci-diagram.md \
-  "$HOME/.claude/skills/omnigraffle-workflow.md"
+mkdir -p "$HOME/.claude/skills/omnigraffle-workflow"
+cp -R .agents/skills/omnigraffle-workflow/. \
+  "$HOME/.claude/skills/omnigraffle-workflow/"
+npm run self-check -- \
+  --skill-dir "$HOME/.claude/skills/omnigraffle-workflow"
 ```
+
+For WorkBuddy, use the same canonical directory at
+`$HOME/.workbuddy/skills/omnigraffle-workflow` and pass that path to the self-check.
 
 Example MCP entry for clients that use JSON configuration:
 

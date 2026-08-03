@@ -11,7 +11,6 @@
   "files": [
     "dist",
     ".agents/skills/omnigraffle-workflow",
-    ".claude/skills/sci-diagram.md",
     "examples/*.json",
     "scripts/convert_icon.py",
     "scripts/install.sh",
@@ -24,7 +23,8 @@
   "scripts": {
     "clean": "node -e \"require('node:fs').rmSync('dist', { recursive: true, force: true })\"",
     "build": "npm run clean && tsc",
-    "test": "npm run build && node --test dist/workflow/*.test.js",
+    "test": "npm run build && node --test dist/*.test.js dist/workflow/*.test.js",
+    "self-check": "npm run build && node dist/self-check.js",
     "dev": "tsc --watch",
     "start": "node dist/index.js",
     "prepare": "tsc"
@@ -60,6 +60,7 @@
   ],
   "dependencies": {
     "@modelcontextprotocol/sdk": "^1.30.0",
+    "yaml": "^2.9.0",
     "zod": "^3.25.67"
   },
   "devDependencies": {
