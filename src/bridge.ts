@@ -1,4 +1,9 @@
 import { spawn } from "node:child_process";
+import {
+  type ActivatePurpose,
+  shouldActivate,
+  wrapJxaWithFocusPolicy,
+} from "./focus.js";
 
 function runOsascript(
   code: string,
@@ -20,20 +25,42 @@ function runOsascript(
   });
 }
 
-export async function evalOmniJS(code: string): Promise<string> {
+/**
+ * 在 OmniGraffle 中执行 OmniJS。
+ * 默认不抢系统焦点；设置 OMNIGRAFFLE_ACTIVATE=always 可恢复旧行为。
+ */
+export async function evalOmniJS(
+  code: string,
+  purpose: ActivatePurpose = "eval",
+): Promise<string> {
   const escaped = JSON.stringify(code);
-  const jxa = [
-    'var app = Application("OmniGraffle");',
-    "app.activate();",
-    "if (app.documents.length > 0) { try { app.windows[0].index = 1; } catch (e) {} }",
-    "delay(0.1);",
+  // evaluateJavascript 在应用已运行时通常无需前台；置顶窗口会抢焦点，默认关闭。
+  const body = [
+    shouldActivate(purpose)
+      ? "try { app.windows[0].index = 1; } catch (e) {}"
+      : "",
+    "delay(0.05);",
     `app.evaluateJavascript(${escaped});`,
-  ].join("\n");
+  ]
+    .filter((line) => line.length > 0)
+    .join("\n");
+  const jxa = wrapJxaWithFocusPolicy(body, purpose);
   return runOsascript(jxa, "JavaScript");
 }
 
 export async function execJXA(code: string): Promise<string> {
   return runOsascript(code, "JavaScript");
+}
+
+/**
+ * 执行一段 JXA，并按焦点策略决定是否 activate OmniGraffle 以及是否还焦。
+ * 调用方正文中不要再写 app.activate()。
+ */
+export async function execJxaWithFocusPolicy(
+  body: string,
+  purpose: ActivatePurpose,
+): Promise<string> {
+  return runOsascript(wrapJxaWithFocusPolicy(body, purpose), "JavaScript");
 }
 
 export async function execAppleScript(code: string): Promise<string> {
@@ -89,3 +116,5 @@ export async function readFileText(filePath: string): Promise<string> {
   const { readFile } = await import("node:fs/promises");
   return readFile(filePath, "utf8");
 }
+
+export { getActivateMode, shouldActivate } from "./focus.js";

@@ -1,6 +1,6 @@
 import { McpServer } from "@modelcontextprotocol/sdk/server/mcp.js";
 import { z } from "zod";
-import { ensureRunning, ensureDocument, execJXA } from "../bridge.js";
+import { ensureRunning, ensureDocument, execJxaWithFocusPolicy } from "../bridge.js";
 
 export function registerExportTools(server: McpServer) {
   server.tool(
@@ -28,8 +28,8 @@ export function registerExportTools(server: McpServer) {
       const asFormat = formatMap[format];
       const exportScope = scope ?? "current canvas";
 
-      const jxa = `
-        var app = Application("OmniGraffle");
+      // 默认不抢焦点；OMNIGRAFFLE_ACTIVATE=export|always 时短暂 activate 并还焦。
+      const body = `
         var doc = app.documents[0];
         app.export(doc, {
           as: ${JSON.stringify(asFormat)},
@@ -38,7 +38,7 @@ export function registerExportTools(server: McpServer) {
         });
         JSON.stringify({ exported: true, path: ${JSON.stringify(output_path)}, format: ${JSON.stringify(format)} });
       `;
-      const result = await execJXA(jxa);
+      const result = await execJxaWithFocusPolicy(body, "export");
       return { content: [{ type: "text" as const, text: result }] };
     }
   );

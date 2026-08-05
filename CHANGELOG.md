@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Default to not stealing macOS focus during OmniGraffle automation; control with `OMNIGRAFFLE_ACTIVATE=never|export|always`.
+- Restore the previous frontmost app after export when activation is enabled.
 - Install the complete canonical workflow Skill for Claude Code and WorkBuddy so all linked references remain available.
 - Add a post-install self-check for MCP startup and package version, Skill metadata, five references, and CLI help.
 - Derive MCP server identity and version from `package.json`.

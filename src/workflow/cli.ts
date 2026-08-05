@@ -8,10 +8,12 @@ import {
   ensureRunning,
   evalOmniJS,
   execAppleScript,
-  execJXA,
+  execJxaWithFocusPolicy,
   readFileBase64,
   readFileText,
+  shouldActivate,
 } from "../bridge.js";
+import { appleScriptActivateLine } from "../focus.js";
 import { WorkflowModelSchema } from "./model.js";
 import { buildWorkflowApplyScript, buildWorkflowSnapshotScript } from "./scripts.js";
 import { parseSvgVector, type SvgVectorAsset } from "./svg.js";
@@ -25,6 +27,11 @@ function usage(): string {
   omnigraffle-workflow inspect --document /absolute/path/document.graffle [--canvas 0] [--output /path/snapshot.json]
   omnigraffle-workflow save --document /absolute/path/document.graffle
   omnigraffle-workflow export --document /absolute/path/document.graffle --format png|pdf|svg --output /absolute/path/export.ext
+
+Focus policy (env OMNIGRAFFLE_ACTIVATE):
+  never   default; do not steal macOS focus
+  export  activate only for export, then restore previous front app
+  always  legacy behavior; activate on most operations
 
 This CLI is the local fallback for agents whose current session has not loaded the MCP tools.`;
 }
@@ -64,11 +71,19 @@ async function selectDocument(args: string[]): Promise<void> {
   }
   const absolutePath = resolve(requestedPath);
   const expectedName = basename(absolutePath);
+  const activate = shouldActivate("select");
+  // 默认不 activate 应用；仅在应用内把目标文档置为 document 1。
+  // activate document 在部分系统上仍可能抢焦点，故 never 模式下改用 open/reorder。
   const selectedName = await execAppleScript(`
 tell application "OmniGraffle"
-  activate
-  if exists document "${appleScriptString(expectedName)}" then
-    activate document "${appleScriptString(expectedName)}"
+${appleScriptActivateLine(activate)}  if exists document "${appleScriptString(expectedName)}" then
+    if ${activate ? "true" : "false"} then
+      activate document "${appleScriptString(expectedName)}"
+    else
+      try
+        set index of document "${appleScriptString(expectedName)}" to 1
+      end try
+    end if
   else
     open POSIX file "${appleScriptString(absolutePath)}"
   end if
@@ -132,10 +147,10 @@ async function loadVectors(
 async function createDocument(outputPath: string): Promise<void> {
   await ensureRunning();
   const absolutePath = resolve(outputPath);
+  const activate = shouldActivate("document");
   const result = await execAppleScript(`
 tell application "OmniGraffle"
-  activate
-  set createdDocument to make new document
+${appleScriptActivateLine(activate)}  set createdDocument to make new document
   save createdDocument in POSIX file "${appleScriptString(absolutePath)}"
   return name of createdDocument
 end tell
@@ -186,18 +201,19 @@ async function exportDocument(args: string[]): Promise<void> {
   }
   const outputPath = resolve(requiredOption(args, "--output"));
   await selectDocument(args);
-  const result = await execJXA(`
-var app = Application("OmniGraffle");
-app.activate();
-delay(0.3);
-var doc = app.documents[0];
-app.export(doc, {
-  as: ${JSON.stringify(format.toUpperCase())},
-  scope: "current canvas",
-  to: Path(${JSON.stringify(outputPath)})
-});
-JSON.stringify({ exported: true, path: ${JSON.stringify(outputPath)}, format: ${JSON.stringify(format)} });
-`);
+  const result = await execJxaWithFocusPolicy(
+    [
+      "delay(0.15);",
+      "var doc = app.documents[0];",
+      "app.export(doc, {",
+      `  as: ${JSON.stringify(format.toUpperCase())},`,
+      '  scope: "current canvas",',
+      `  to: Path(${JSON.stringify(outputPath)})`,
+      "});",
+      `JSON.stringify({ exported: true, path: ${JSON.stringify(outputPath)}, format: ${JSON.stringify(format)} });`,
+    ].join("\n"),
+    "export",
+  );
   process.stdout.write(`${result}\n`);
 }
 
