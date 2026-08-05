@@ -1,6 +1,15 @@
 import { McpServer } from "@modelcontextprotocol/sdk/server/mcp.js";
 import { z } from "zod";
-import { ensureRunning, ensureDocument, evalOmniJS, execJXA, execAppleScript, canvasGetter } from "../bridge.js";
+import {
+  ensureRunning,
+  ensureDocument,
+  evalOmniJS,
+  execJXA,
+  execAppleScript,
+  canvasGetter,
+  shouldActivate,
+} from "../bridge.js";
+import { appleScriptActivateLine } from "../focus.js";
 
 export function registerDocumentTools(server: McpServer) {
   server.tool(
@@ -49,12 +58,12 @@ export function registerDocumentTools(server: McpServer) {
     async ({ template }) => {
       await ensureRunning();
 
+      const activate = shouldActivate("document");
       if (template) {
         const escaped = template.replace(/"/g, '\\"');
         const as = `
           tell application "OmniGraffle"
-            activate
-            make new document with properties {template:"${escaped}"}
+${appleScriptActivateLine(activate)}            make new document with properties {template:"${escaped}"}
             name of document 1
           end tell
         `;
@@ -71,8 +80,7 @@ export function registerDocumentTools(server: McpServer) {
 
       const as = `
         tell application "OmniGraffle"
-          activate
-          make new document
+${appleScriptActivateLine(activate)}          make new document
           name of document 1
         end tell
       `;

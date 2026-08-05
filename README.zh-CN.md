@@ -33,6 +33,24 @@ Server 仍保留上游的调色板、模板、图标和直接脚本工具。学�
 
 Python 和 CairoSVG 仅用于可选的 IconPark 转换流程。
 
+### 焦点策略（避免抢前台）
+
+默认**不**调用 `activate`，避免 Agent 跑图时把 macOS 焦点切到 OmniGraffle。
+
+| `OMNIGRAFFLE_ACTIVATE` | 行为 |
+|---|---|
+| 未设置 / `never` | 不抢焦点（默认） |
+| `export` | 仅导出时短暂激活，并尽量还焦到原前台应用 |
+| `always` | 旧行为：多数操作都 activate |
+
+在 shell 或 MCP 启动环境中设置，例如：
+
+```bash
+export OMNIGRAFFLE_ACTIVATE=never   # 默认
+export OMNIGRAFFLE_ACTIVATE=export  # 导出更稳时可选
+export OMNIGRAFFLE_ACTIVATE=always  # 兼容旧脚本
+```
+
 ## 安装
 
 ### 自动配置本机环境

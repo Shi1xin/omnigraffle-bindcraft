@@ -33,6 +33,22 @@ The server still exposes the original general-purpose palettes, templates, icons
 
 Python and CairoSVG are needed only for the optional IconPark conversion workflow.
 
+### Focus policy
+
+By default the automation **does not** call `activate`, so agent runs do not steal macOS focus from your current app.
+
+| `OMNIGRAFFLE_ACTIVATE` | Behavior |
+|---|---|
+| unset / `never` | Never steal focus (default) |
+| `export` | Activate only for export, then restore the previous front app when possible |
+| `always` | Legacy behavior: activate on most operations |
+
+```bash
+export OMNIGRAFFLE_ACTIVATE=never
+export OMNIGRAFFLE_ACTIVATE=export
+export OMNIGRAFFLE_ACTIVATE=always
+```
+
 ## Installation
 
 ### Automatic local setup
