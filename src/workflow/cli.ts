@@ -72,19 +72,25 @@ async function selectDocument(args: string[]): Promise<void> {
   const absolutePath = resolve(requestedPath);
   const expectedName = basename(absolutePath);
   const activate = shouldActivate("select");
-  // 默认不 activate 应用；仅在应用内把目标文档置为 document 1。
-  // activate document 在部分系统上仍可能抢焦点，故 never 模式下改用 open/reorder。
+  // OmniGraffle 拒绝 set index of document，activate document 在多文档时也常无效。
+  // 可靠做法：把目标文档所在 window 的 index 设为 1；未打开则 open 路径。
+  // 默认不 activate 应用，避免抢系统焦点。
   const selectedName = await execAppleScript(`
 tell application "OmniGraffle"
-${appleScriptActivateLine(activate)}  if exists document "${appleScriptString(expectedName)}" then
-    if ${activate ? "true" : "false"} then
-      activate document "${appleScriptString(expectedName)}"
-    else
+${appleScriptActivateLine(activate)}  set targetName to "${appleScriptString(expectedName)}"
+  set selected to false
+  if exists document targetName then
+    repeat with w in windows
       try
-        set index of document "${appleScriptString(expectedName)}" to 1
+        if name of document of w is targetName then
+          set index of w to 1
+          set selected to true
+          exit repeat
+        end if
       end try
-    end if
-  else
+    end repeat
+  end if
+  if selected is false then
     open POSIX file "${appleScriptString(absolutePath)}"
   end if
   delay 0.5
